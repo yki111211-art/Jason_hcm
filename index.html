@@ -1175,12 +1175,17 @@ html.js .reveal.in{opacity:1;transform:none}
         </label>
       </div>
       <input class="qf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" id="qfSubject" value="[SAIGON JASON 새 문의]">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="보낸 페이지" id="qfPage" value="">
       <div class="qf-foot">
         <button class="btn btn-gold" type="submit" id="qfBtn">견적 신청 보내기</button>
         <span class="qf-note">보통 10분 안에 답 드립니다 · 영업시간 10:00 ~ 새벽 02:00</span>
       </div>
       <p class="qf-status" id="qfStatus" role="status" aria-live="polite"></p>
     </form>
+    <iframe name="qfSink" id="qfSink" title="견적 전송" style="display:none;width:0;height:0;border:0" aria-hidden="true"></iframe>
     <div class="qf-done" id="qfDone" role="status" aria-live="polite">
       <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
       <b>문의가 접수되었습니다.</b>
@@ -2075,70 +2080,67 @@ html.js .reveal.in{opacity:1;transform:none}
 </script>
 <!--QUOTE:JS-->
 <script>
-/* 간편 견적 신청 폼 → formsubmit.co (yki211@gmail.com) 비동기 전송 */
+/* 간편 견적 신청 → FormSubmit (숨은 iframe 표준 POST · 페이지 이동 없음)
+   2026-11-21 확인: FormSubmit 의 /ajax/ 엔드포인트가 계속 "needs Activation" 만 돌려주고
+   일반 폼 POST(https://formsubmit.co/<메일>)는 정상 배달되어, 표준 폼 전송으로 처리합니다. */
 (function(){
-  var ENDPOINT = 'https://formsubmit.co/ajax/yki111211@gmail.com';
+  var FORM_ACTION = 'https://formsubmit.co/yki111211@gmail.com';
   var card = document.getElementById('quote');
   var form = document.getElementById('qfForm');
   if(!card || !form) return;
 
   var statusEl = document.getElementById('qfStatus');
   var btn = document.getElementById('qfBtn');
+  var sink = document.getElementById('qfSink');
+  var subject = document.getElementById('qfSubject');
+  var pageField = document.getElementById('qfPage');
+  var nameEl = form.querySelector('input[name="name"]');
+  var contactEl = form.querySelector('input[name="contact"]');
   var btnLabel = btn ? btn.textContent : '';
+  var waiting = false, timer = null;
+
+  form.setAttribute('action', FORM_ACTION);
+  form.setAttribute('method', 'post');
+  form.setAttribute('target', 'qfSink');
 
   function say(msg, ok){
     if(!statusEl) return;
     statusEl.textContent = msg || '';
     statusEl.className = 'qf-status' + (ok ? ' ok' : '');
   }
+  function busy(on){
+    if(!btn) return;
+    btn.disabled = on;
+    btn.textContent = on ? '보내는 중…' : btnLabel;
+  }
+  function done(){
+    clearTimeout(timer); waiting = false; busy(false);
+    form.reset(); card.classList.add('sent'); say('');
+    try { document.getElementById('qfDone').focus({preventScroll:true}); } catch(e){}
+  }
+  function fail(){
+    clearTimeout(timer); waiting = false; busy(false);
+    say('전송이 잠시 안 됐습니다. 카카오톡 daepae0770 또는 텔레그램 @jason_hcm으로 보내 주시면 바로 확인하겠습니다.');
+  }
+
+  if(sink) sink.addEventListener('load', function(){ if(waiting) done(); });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    if(form._honey && form._honey.value){ return; }              // 스팸 봇
+    if(form._honey && form._honey.value) return;                 // 스팸 봇
     var data = new FormData(form);
     var name = (data.get('name') || '').toString().trim();
     var contact = (data.get('contact') || '').toString().trim();
     var category = (data.get('category') || '기타').toString();
 
-    if(!name){ say('이름(닉네임)을 적어 주세요.'); form.name.focus(); return; }
-    if(!contact){ say('연락처(카톡 ID 또는 전화번호)를 적어 주세요.'); form.contact.focus(); return; }
+    if(!name){ say('이름(닉네임)을 적어 주세요.'); if(nameEl) nameEl.focus(); return; }
+    if(!contact){ say('연락처(카톡 ID 또는 전화번호)를 적어 주세요.'); if(contactEl) contactEl.focus(); return; }
 
-    var payload = {
-      _subject: '[SAIGON JASON 새 문의] ' + category,
-      _template: 'table',
-      _captcha: 'false',
-      '이름 / 닉네임': name,
-      '연락처': contact,
-      '희망 지역': (data.get('region') || '').toString(),
-      '희망 카테고리': category,
-      '희망 날짜 · 인원': (data.get('date_people') || '').toString().trim() || '-',
-      '문의 내용': (data.get('message') || '').toString().trim() || '-',
-      '보낸 페이지': location.href
-    };
-
-    btn.disabled = true;
-    btn.textContent = '보내는 중…';
-    say('');
-
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify(payload)
-    }).then(function(res){
-      return res.json().catch(function(){ return {success: res.ok ? 'true' : 'false'}; });
-    }).then(function(out){
-      var ok = out && (out.success === true || out.success === 'true');
-      if(!ok) throw new Error((out && out.message) || 'send failed');
-      form.reset();
-      card.classList.add('sent');
-      say('');
-      try { document.getElementById('qfDone').focus({preventScroll:true}); } catch(err) {}
-    }).catch(function(){
-      say('전송이 잠시 안 됐습니다. 카카오톡 daepae0770 또는 텔레그램 @jason_hcm으로 보내 주시면 바로 확인하겠습니다.');
-    }).then(function(){
-      btn.disabled = false;
-      btn.textContent = btnLabel;
-    });
+    if(subject) subject.value = '[SAIGON JASON 새 문의] ' + category;
+    if(pageField) pageField.value = location.href;
+    say(''); busy(true); waiting = true;
+    timer = setTimeout(fail, 15000);
+    form.submit();                                              // 숨은 iframe 으로 전송
   });
 
   var again = document.getElementById('qfAgain');
@@ -2146,8 +2148,7 @@ html.js .reveal.in{opacity:1;transform:none}
     card.classList.remove('sent');
     form.reset();
     say('');
-    var first = form.querySelector('input[name="name"]');
-    if(first) first.focus();
+    if(nameEl) nameEl.focus();
   });
 
   /* 상담 모달에서 폼으로 바로 이동 */
