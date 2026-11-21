@@ -945,15 +945,15 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
       <div class="qf-grid">
         <label class="qf-field">
           <span class="qf-lb">이름 / 닉네임 <b>*</b></span>
-          <input type="text" name="name" autocomplete="name" placeholder="예: 김 사장" required>
+          <input type="text" name="이름" autocomplete="name" placeholder="예: 김 사장" required>
         </label>
         <label class="qf-field">
           <span class="qf-lb">연락처 (카톡 ID 또는 전화번호) <b>*</b></span>
-          <input type="text" name="contact" placeholder="예: daepae0770 / +84 90 123 4567" required>
+          <input type="text" name="연락처" placeholder="예: daepae0770 / +84 90 123 4567" required>
         </label>
         <label class="qf-field">
           <span class="qf-lb">희망 지역</span>
-          <select name="region">
+          <select name="희망 지역">
             <option value="호치민">호치민</option>
             <option value="붕따우">붕따우</option>
             <option value="기타(상담)">기타 · 상담 후 결정</option>
@@ -961,7 +961,7 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
         </label>
         <label class="qf-field">
           <span class="qf-lb">희망 카테고리</span>
-          <select name="category">
+          <select name="희망 카테고리">
             <option value="VIP 세트">VIP 세트</option>
             <option value="가라오케">가라오케</option>
             <option value="착석식당">착석식당</option>
@@ -976,11 +976,11 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
         </label>
         <label class="qf-field qf-full">
           <span class="qf-lb">희망 날짜 · 인원</span>
-          <input type="text" name="date_people" placeholder="예: 12월 3일 저녁 8시, 4명">
+          <input type="text" name="희망 날짜·인원" placeholder="예: 12월 3일 저녁 8시, 4명">
         </label>
         <label class="qf-field qf-full">
           <span class="qf-lb">문의 내용</span>
-          <textarea name="message" rows="4" placeholder="궁금한 점, 원하시는 조건, 숙소 이름(픽업 여부) 등을 적어 주세요."></textarea>
+          <textarea name="문의 내용" rows="4" placeholder="궁금한 점, 원하시는 조건, 숙소 이름(픽업 여부) 등을 적어 주세요."></textarea>
         </label>
       </div>
       <input class="qf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1929,8 +1929,8 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
   var sink = document.getElementById('qfSink');
   var subject = document.getElementById('qfSubject');
   var pageField = document.getElementById('qfPage');
-  var nameEl = form.querySelector('input[name="name"]');
-  var contactEl = form.querySelector('input[name="contact"]');
+  var nameEl = form.querySelector('input[name="이름"]');
+  var contactEl = form.querySelector('input[name="연락처"]');
   var btnLabel = btn ? btn.textContent : '';
   var waiting = false, timer = null;
 
@@ -1964,9 +1964,9 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
     e.preventDefault();
     if(form._honey && form._honey.value) return;                 // 스팸 봇
     var data = new FormData(form);
-    var name = (data.get('name') || '').toString().trim();
-    var contact = (data.get('contact') || '').toString().trim();
-    var category = (data.get('category') || '기타').toString();
+    var name = (data.get('이름') || '').toString().trim();
+    var contact = (data.get('연락처') || '').toString().trim();
+    var category = (data.get('희망 카테고리') || '기타').toString();
 
     if(!name){ say('이름(닉네임)을 적어 주세요.'); if(nameEl) nameEl.focus(); return; }
     if(!contact){ say('연락처(카톡 ID 또는 전화번호)를 적어 주세요.'); if(contactEl) contactEl.focus(); return; }
