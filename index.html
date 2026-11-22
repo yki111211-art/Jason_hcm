@@ -395,6 +395,16 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .price .go svg{width:12px;height:12px;transition:transform .2s}
 .card:hover .price .go svg{transform:translateX(2px)}
+/* --- 카드 사진 레이어 --- */
+.art .art-img,.m-art .art-img,.dh .art-img,.d-left .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.art .art-shade,.m-art .art-shade,.dh .art-shade,.d-left .art-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,10,16,.46) 0%,rgba(6,10,16,.10) 40%,rgba(6,10,16,.06) 64%,rgba(6,10,16,.52) 100%)}
+.has-img .glyph,.has-img .wm{display:none}
+.d-left .art-shade,.dh .art-shade{background:linear-gradient(180deg,rgba(6,10,16,.70) 0%,rgba(6,10,16,.42) 42%,rgba(6,10,16,.84) 100%)}
+.m-art .art-shade{background:linear-gradient(180deg,rgba(6,10,16,.52) 0%,rgba(6,10,16,.14) 45%,rgba(6,10,16,.62) 100%)}
+.has-img .frame{border-color:rgba(226,205,156,.34)}
+.d-left.has-img .frame,.dh.has-img .frame{z-index:3}
+
 
 .empty{padding:60px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r);color:var(--muted);background:rgba(255,255,255,.4)}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
@@ -1840,7 +1850,9 @@ html.js .reveal.in{opacity:1;transform:none}
       : fmtVND(d.priceFrom)+'~';
     var krw = d.priceFrom==null ? (d.priceSub||'조건별 안내') : fmtKRW(d.priceFrom)+' · '+d.priceUnit;
     return '<div class="card reveal'+(d.cat==='pkg'?' pkgcard':'')+'" data-id="'+d.id+'" role="button" tabindex="0" aria-haspopup="dialog" style="--art-bg:'+ART[d.cat]+'">'
-      + '<div class="art"><span class="frame"></span>'
+      + '<div class="art'+(d.img?' has-img':'')+'">'
+      + '<img class="art-img" src="'+d.img+'" alt="'+esc(d.name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><span class="art-shade"></span>'
+      + '<span class="frame"></span>'
       +   (d.cat==='pkg'?'<span class="ribbon">VIP PACKAGE</span>':'')
       +   '<span class="dist"'+(d.cat==='pkg'?' style="top:44px"':'')+'><i></i>'+(d.cat==='pkg'?'VIP 세트 · 패키지':d.dist)+'</span>'
       +   '<span class="badges">'+b+'</span>'
@@ -1891,7 +1903,8 @@ html.js .reveal.in{opacity:1;transform:none}
     var tips = d.tips.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
 
     $('#mContent').innerHTML =
-      '<div class="m-art" style="--art-bg:'+ART[d.cat]+'">'
+      '<div class="m-art'+(d.img?' has-img':'') + '" style="--art-bg:'+ART[d.cat]+'">'
+      + '<img class="art-img" src="'+d.img+'" alt="'+esc(d.name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><span class="art-shade"></span>'
       + '<span class="frame"></span>'
       + '<span class="dist"><i></i>'+CATNAME[d.cat]+' · '+(d.cat==='pkg'?'패키지':d.dist)+'</span>'
       + '<span class="glyph">'+ICONS[d.cat]+'</span>'

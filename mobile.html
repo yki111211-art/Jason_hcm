@@ -252,6 +252,16 @@ ul,ol{margin:0;padding:0;list-style:none}
 .badge{font-size:10px;padding:3px 7px;border-radius:2px;background:rgba(9,14,22,.5);color:#fff;border:1px solid rgba(255,255,255,.22)}
 .badge.gold{background:var(--gold);color:#1a1408;border-color:var(--gold)}
 .card .ribbon{position:absolute;left:0;top:0;background:var(--gold);color:#1a1408;font-size:9.5px;letter-spacing:.14em;padding:5px 11px;font-weight:700}
+/* --- 카드 사진 레이어 --- */
+.art .art-img,.m-art .art-img,.dh .art-img,.d-left .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.art .art-shade,.m-art .art-shade,.dh .art-shade,.d-left .art-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,10,16,.46) 0%,rgba(6,10,16,.10) 40%,rgba(6,10,16,.06) 64%,rgba(6,10,16,.52) 100%)}
+.has-img .glyph,.has-img .wm{display:none}
+.d-left .art-shade,.dh .art-shade{background:linear-gradient(180deg,rgba(6,10,16,.70) 0%,rgba(6,10,16,.42) 42%,rgba(6,10,16,.84) 100%)}
+.m-art .art-shade{background:linear-gradient(180deg,rgba(6,10,16,.52) 0%,rgba(6,10,16,.14) 45%,rgba(6,10,16,.62) 100%)}
+.has-img .frame{border-color:rgba(226,205,156,.34)}
+.d-left.has-img .frame,.dh.has-img .frame{z-index:3}
+
 .card .body{padding:14px 15px 13px}
 .card h3{font-size:16px;line-height:1.35;color:var(--ink)}
 .card .en{display:block;margin-top:4px;font-family:var(--latin);font-size:10.5px;letter-spacing:.05em;color:#9a958b}
@@ -945,7 +955,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
   var DATA = [
     /* ---------------- VIP 세트 ---------------- */
-    {id:'p1',reg:'hcm',dist:'전체',cat:'pkg',name:'호치민 당일 VIP 올인원',en:'One-Day VIP All-In · 4 Pax',wm:'01',
+    {id:'p1',img:'img/p1.jpg',reg:'hcm',dist:'전체',cat:'pkg',name:'호치민 당일 VIP 올인원',en:'One-Day VIP All-In · 4 Pax',wm:'01',
      desc:'오전 라운딩 → 저녁 한인 가라오케. 차량이 하루 붙어 있어 이동만 하면 됩니다.',
      badges:[{t:'4인 기준',gold:true},{t:'추천'}],
      priceFrom:4100000, priceUnit:'1인 · 4인 기준', hours:'1일 (약 12시간)', dist2:'호치민 시내 · 근교', place:'호치민 1군 · 근교',
@@ -957,7 +967,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','가라오케 팁 (마담·웨이터 룸당 30~50만, 도우미 1인 50만 동)','식음료 · 클럽하우스','연장 요금'],
      tips:['4인 미만이면 1인 분담이 올라가 5~6인이 오히려 유리합니다.','오전 티타임이면 가라오케는 20시 이후로 잡습니다.','라운딩 후 차량은 숙소 대기 → 저녁 픽업으로 이어집니다.']},
 
-    {id:'p2',reg:'hcm',dist:'전체',cat:'pkg',name:'골프 & 나이트 풀패키지',en:'2N3D / 3N4D · 4–8 Pax',wm:'02',
+    {id:'p2',img:'img/p2.jpg',reg:'hcm',dist:'전체',cat:'pkg',name:'골프 & 나이트 풀패키지',en:'2N3D / 3N4D · 4–8 Pax',wm:'02',
      desc:'라운드 2~3회 + 공항 픽드랍 + 전일정 차량 + 가라오케·이발소 케어까지.',
      badges:[{t:'2박3일 / 3박4일',gold:true}],
      priceFrom:null, priceLabel:'1인 상담 견적', priceSub:'라운드 수·인원별', hours:'2박 3일 / 3박 4일', dist2:'호치민 시내 · 근교', place:'호치민 1군 · 7군 · 근교',
@@ -971,7 +981,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 40~50만 동','가라오케 팁','숙소(호텔) 요금','식음료 · 개인 비용'],
      tips:['4~8인은 9인승 리무진 1~2대로 배차합니다.','라운드 사이 하루는 회복일로 비워두는 편이 만족도가 높습니다.','숙소가 1군이면 7군 가라오케는 이동이 길어 1군으로 배치합니다.']},
 
-    {id:'p3',reg:'vt',dist:'전체',cat:'pkg',name:'붕따우 1박 2일 VIP',en:'Vung Tau 1N2D · 6–12 Pax',wm:'03',
+    {id:'p3',img:'img/p3.jpg',reg:'vt',dist:'전체',cat:'pkg',name:'붕따우 1박 2일 VIP',en:'Vung Tau 1N2D · 6–12 Pax',wm:'03',
      desc:'리무진 왕복 + 해변 풀빌라 + 라운드. 호치민에서 2시간, 1박으로 끊는 코스.',
      badges:[{t:'6~12인',gold:true},{t:'해변'}],
      priceFrom:null, priceLabel:'1인 상담 견적', priceSub:'차량·라운드·숙소 합산', hours:'1박 2일', dist2:'붕따우 · 호짬', place:'붕따우 시내 · 호짬',
@@ -985,7 +995,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['6~12인은 리무진 2대 또는 16인승 버스로 배차합니다.','금요일 출발은 빌라 요금이 올라 평일 출발을 권합니다.','새벽 출발도 할증이 없어 오전 티타임을 잡기 좋습니다.']},
 
     /* ---------------- 가라오케 ---------------- */
-    {id:'k1',reg:'hcm',dist:'1군',cat:'karaoke',name:'1군 한인 가라오케',en:'Korean Karaoke · Le Thanh Ton',wm:'K',
+    {id:'k1',img:'img/k1.jpg',reg:'hcm',dist:'1군',cat:'karaoke',name:'1군 한인 가라오케',en:'Korean Karaoke · Le Thanh Ton',wm:'K',
      desc:'호텔에서 차 5~10분. 2시간 세트로 총액이 미리 정해지는 한국식 룸.',
      badges:[{t:'추천',gold:true},{t:'정찰제'}],
      priceFrom:4000000, priceUnit:'2시간 세트', hours:'19:00 ~ 새벽 (업체별)', dist2:'1군 호텔에서 차 5~10분', place:'1군 레탄톤 · 벤탄 일대',
@@ -994,7 +1004,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['마담·웨이터 팁 룸당 300,000~500,000동','도우미 팁 1인 500,000동 (2시간 기준)','연장 1시간 추가 요금'],
      tips:['19~20시 입장이 룸 배정에 유리합니다.','주말·성수기(11~3월)는 하루 전 예약을 권합니다.','결제 전에 세트 총액과 연장 요금을 한 번 더 확인하세요.']},
 
-    {id:'k2',reg:'hcm',dist:'1군',cat:'karaoke',name:'1군 로컬 KTV',en:'Local KTV · Bui Thi Xuan',wm:'L',
+    {id:'k2',img:'img/k2.jpg',reg:'hcm',dist:'1군',cat:'karaoke',name:'1군 로컬 KTV',en:'Local KTV · Bui Thi Xuan',wm:'L',
      desc:'룸을 시간 단위로 빌리는 방식. 화려한 대신 총액은 주문에 따라 달라집니다.',
      badges:[{t:'총액 확인'}],
      priceFrom:200000, priceUnit:'룸 1시간', hours:'저녁 ~ 새벽 (업체별)', dist2:'1군 부이티쑤언 · 응우옌짜이', place:'1군 부이티쑤언 거리 일대',
@@ -1003,7 +1013,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['주류·안주 전부','VAT 10% (업체별)','봉사료'],
      tips:['입장 전에 “세트 기준 총액”을 먼저 물어보세요.','시간 연장 전 추가 요금을 확인합니다.','한국어 소통이 제한적인 곳이 있으니 통역이 필요하면 말씀해 주세요.']},
 
-    {id:'k3',reg:'hcm',dist:'5군',cat:'karaoke',name:'5군 신규 가라오케',en:'District 5 · New Open',wm:'5',
+    {id:'k3',img:'img/k3.jpg',reg:'hcm',dist:'5군',cat:'karaoke',name:'5군 신규 가라오케',en:'District 5 · New Open',wm:'5',
      desc:'1군에서 차 10~15분. 최근 문을 연 매장이 많아 시설이 깔끔합니다.',
      badges:[{t:'신규',gold:true},{t:'정찰제'}],
      priceFrom:2000000, priceUnit:'2시간 올인클루시브', hours:'19:00 ~ 새벽 (업체별)', dist2:'1군에서 차 10~15분', place:'5군 차이나타운 인접',
@@ -1012,7 +1022,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['도우미·웨이터 팁','연장 요금'],
      tips:['신규 매장은 룸 상태가 좋은 대신 재고·인력이 바뀌기 쉽습니다. 예약 전에 한 번 더 확인해 드립니다.','1군 숙소에서 이동이 길지 않아 1차를 1군에서 하고 넘어가는 동선이 무난합니다.']},
 
-    {id:'k4',reg:'hcm',dist:'7군',cat:'karaoke',name:'7군 푸미흥 대형룸',en:'Phu My Hung · Large Room',wm:'7',
+    {id:'k4',img:'img/k4.jpg',reg:'hcm',dist:'7군',cat:'karaoke',name:'7군 푸미흥 대형룸',en:'Phu My Hung · Large Room',wm:'7',
      desc:'교민·주재원이 주로 가는 차분한 분위기. 단체 뒤풀이에 맞는 넓은 룸.',
      badges:[{t:'단체',gold:true},{t:'정찰제'}],
      priceFrom:4000000, priceUnit:'2시간 세트', hours:'19:00 ~ 새벽 (업체별)', dist2:'1군에서 차 20~30분', place:'7군 푸미흥',
@@ -1021,7 +1031,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['팁 (마담·웨이터·도우미)','추가 주류'],
      tips:['16명 이상이면 대형룸 2개로 나누는 편이 편합니다.','푸미흥 숙소라면 이동이 짧아 마지막 일정으로 좋습니다.']},
 
-    {id:'k5',reg:'vt',dist:'시내',cat:'karaoke',name:'붕따우 로컬 가라오케',en:'Vung Tau · Local KTV',wm:'V',
+    {id:'k5',img:'img/k5.jpg',reg:'vt',dist:'시내',cat:'karaoke',name:'붕따우 로컬 가라오케',en:'Vung Tau · Local KTV',wm:'V',
      desc:'해변 숙소 근처. 룸 단위 운영이라 인원에 맞춰 상담합니다.',
      badges:[{t:'상담'}],
      priceFrom:null, priceUnit:'룸 단위 상담', hours:'저녁 ~ 새벽 (업체별)', dist2:'붕따우 시내 숙소 도보·차 5분', place:'붕따우 시내',
@@ -1030,7 +1040,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['주류·안주','팁'],
      tips:['붕따우는 호치민보다 매장 수가 적어 주말에는 미리 잡는 편이 안전합니다.','숙소에서 가까운 곳으로 배치해 드립니다.']},
 
-    {id:'k6',reg:'hcm',dist:'3군',cat:'karaoke',name:'3군 로컬 KTV',en:'District 3 · Local KTV',wm:'3',
+    {id:'k6',img:'img/k6.jpg',reg:'hcm',dist:'3군',cat:'karaoke',name:'3군 로컬 KTV',en:'District 3 · Local KTV',wm:'3',
      desc:'1군 바로 옆 로컬 상권. 화려한 콘셉트 룸의 대형 매장이 많습니다.',
      badges:[{t:'로컬'},{t:'총액 확인'}],
      priceFrom:200000, priceUnit:'룸 1시간', hours:'저녁 ~ 새벽 (업체별)', dist2:'3군 쑤언호아 · 통일회관 인근', place:'3군',
@@ -1040,7 +1050,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['현지 손님 비중이 높아 한국어 소통이 제한적일 수 있습니다.','입장 전에 세트 기준 총액을 확인하세요.','1군에서 차 10분이라 1차 후 이동이 짧습니다.']},
 
     /* ---------------- 착석식당 ---------------- */
-    {id:'s1',reg:'hcm',dist:'7군',cat:'seated',name:'더조선 · 7군 푸미흥',en:'The Joseon · Phu My Hung',wm:'J',
+    {id:'s1',img:'img/s1.jpg',reg:'hcm',dist:'7군',cat:'seated',name:'더조선 · 7군 푸미흥',en:'The Joseon · Phu My Hung',wm:'J',
      desc:'개별 룸에서 한식과 주류를 세트로. 1차 접대 후 가라오케로 이어가기 좋습니다.',
      badges:[{t:'접대·모임',gold:true},{t:'개별 룸'}],
      priceFrom:null, priceLabel:'세트 상담', priceSub:'인원·룸 규모별', hours:'저녁 ~ 24:00 (업체별)', dist2:'7군 푸미흥', place:'7군 푸미흥',
@@ -1049,7 +1059,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['추가 주류','팁'],
      tips:['1차 접대 → 2차 가라오케 동선이 짧아 7군 숙소에 편합니다.','주말 저녁은 룸이 빨리 차서 하루 전 예약을 권합니다.']},
 
-    {id:'s2',reg:'hcm',dist:'2군',cat:'seated',name:'더조선2 · 2군 타오디엔',en:'The Joseon 2 · Thao Dien',wm:'J2',
+    {id:'s2',img:'img/s2.jpg',reg:'hcm',dist:'2군',cat:'seated',name:'더조선2 · 2군 타오디엔',en:'The Joseon 2 · Thao Dien',wm:'J2',
      desc:'타오디엔 쪽 착석식당. 빌라·워크숍 일정의 저녁 자리로 맞습니다.',
      badges:[{t:'단체'}],
      priceFrom:null, priceLabel:'세트 상담', priceSub:'인원·룸 규모별', hours:'저녁 ~ 24:00 (업체별)', dist2:'2군 타오디엔', place:'2군 타오디엔',
@@ -1058,7 +1068,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['추가 주류','팁'],
      tips:['타오디엔 빌라 일정이면 이동 10분 내로 잡힙니다.','1차 식사 후 1군·7군 가라오케로 넘어가는 동선을 함께 짜 드립니다.']},
 
-    {id:'s3',reg:'hcm',dist:'7군',cat:'seated',name:'럭키샷 · 스크린골프 & 착석',en:'Lucky Shot · Screen Golf & Dining',wm:'L',
+    {id:'s3',img:'img/s3.jpg',reg:'hcm',dist:'7군',cat:'seated',name:'럭키샷 · 스크린골프 & 착석',en:'Lucky Shot · Screen Golf & Dining',wm:'L',
      desc:'스크린골프와 착석을 한자리에서. 라운딩 없는 날 저녁에 좋습니다.',
      badges:[{t:'스크린골프'}],
      priceFrom:null, priceLabel:'시간·세트 상담', priceSub:'시간·인원별', hours:'10:00 ~ 24:00 (업체별)', dist2:'7군 푸미흥', place:'7군 푸미흥',
@@ -1068,7 +1078,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['비 오는 날 일정 대체로 많이 씁니다.','골프 단체의 1차 자리로 쓰고 가라오케로 이어가기 좋습니다.']},
 
     /* ---------------- 마사지 ---------------- */
-    {id:'m1',reg:'hcm',dist:'1군',cat:'massage',name:'미우미우 스파 1호점',en:'Miu Miu Spa · Chu Manh Trinh',wm:'M',
+    {id:'m1',img:'img/m1.jpg',reg:'hcm',dist:'1군',cat:'massage',name:'미우미우 스파 1호점',en:'Miu Miu Spa · Chu Manh Trinh',wm:'M',
      desc:'팁 없는 정찰제. 벤탄에서 도보권, 예약제로 조용하게 이용합니다.',
      badges:[{t:'정찰제',gold:true},{t:'노팁'},{t:'추천'}],
      priceFrom:550000, priceUnit:'아로마 60분', hours:'09:30 ~ 23:00 (일 09:00~22:30)', dist2:'1군 벤탄 · 4 Chu Manh Trinh', place:'1군 벤탄 인근',
@@ -1077,7 +1087,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['별도 팁 없음 (정찰제)','페이셜 일부 메뉴는 가격 미표기 — 문의'],
      tips:['마지막 예약은 마감 60분 전입니다.','1호점은 화요일 휴무, 2호점은 수요일 휴무입니다.','예약 시간 10분 초과 시 자동 취소 규정이 있으니 도착 시간을 지켜 주세요.']},
 
-    {id:'m2',reg:'hcm',dist:'2군',cat:'massage',name:'골든로터스 힐링월드',en:'Golden Lotus Healing World',wm:'G',
+    {id:'m2',img:'img/m2.jpg',reg:'hcm',dist:'2군',cat:'massage',name:'골든로터스 힐링월드',en:'Golden Lotus Healing World',wm:'G',
      desc:'타오디엔 5,200㎡ 한국식 찜질방. 저녁 8시 이후 세신 콤보가 답입니다.',
      badges:[{t:'추천',gold:true},{t:'야간 할인'}],
      priceFrom:235000, priceUnit:'세신 60분 + 찜질방', hours:'09:00 ~ 24:00', dist2:'2군 안카인 · 16A Duong So 10', place:'2군 타오디엔',
@@ -1086,7 +1096,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['VAT 10%','마사지·미용실·네일·식당 이용료'],
      tips:['예약은 전화로만 받습니다. “저녁 8시 이후 세신 콤보”라고 그대로 말하시면 됩니다.','주말 저녁은 대기가 생기니 예약하고 가세요.','같은 이름의 7군·1군 지점과 요금이 다르니 2군 지점 주소를 확인하세요.']},
 
-    {id:'m3',reg:'hcm',dist:'7군',cat:'massage',name:'7군 푸미흥 사우나·스파',en:'Phu My Hung Sauna & Spa',wm:'S',
+    {id:'m3',img:'img/m3.jpg',reg:'hcm',dist:'7군',cat:'massage',name:'7군 푸미흥 사우나·스파',en:'Phu My Hung Sauna & Spa',wm:'S',
      desc:'교민 동네 사우나. 세신·스크럽까지 한 번에 끝내는 곳으로 배치합니다.',
      badges:[{t:'세신'}],
      priceFrom:null, priceUnit:'90분 기준 상담', hours:'09:00 ~ 23:00 (업체별)', dist2:'7군 푸미흥', place:'7군 푸미흥',
@@ -1095,7 +1105,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['팁 100,000~200,000동','추가 코스'],
      tips:['푸미흥은 교민 상권이라 한국어가 통하는 곳이 많습니다.','골프 라운딩 뒤 저녁에 넣기 좋은 동선입니다.']},
 
-    {id:'m4',reg:'vt',dist:'시내',cat:'massage',name:'붕따우 호텔 스파',en:'Vung Tau Hotel Spa',wm:'V',
+    {id:'m4',img:'img/m4.jpg',reg:'vt',dist:'시내',cat:'massage',name:'붕따우 호텔 스파',en:'Vung Tau Hotel Spa',wm:'V',
      desc:'해변 숙소 스파. 라운딩·비치 뒤 회복용으로 짧게 넣기 좋습니다.',
      badges:[{t:'숙소 인접'}],
      priceFrom:null, priceUnit:'60~90분 상담', hours:'10:00 ~ 22:00 (업체별)', dist2:'붕따우 시내 호텔', place:'붕따우 시내',
@@ -1104,7 +1114,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['팁','추가 코스'],
      tips:['숙소 스파는 예약이 몰리는 시간대가 정해져 있어 저녁 7시 전후를 권합니다.','차량 일정과 묶어서 시간을 맞춰 드립니다.']},
 
-    {id:'m5',reg:'hcm',dist:'1군',cat:'massage',name:'1군 남성전용 프라이빗 마사지',en:'District 1 Men’s Private Massage',wm:'M',
+    {id:'m5',img:'img/m5.jpg',reg:'hcm',dist:'1군',cat:'massage',name:'1군 남성전용 프라이빗 마사지',en:'District 1 Men’s Private Massage',wm:'M',
      desc:'1군 레탄톤·벤탄 일대 1인 전용룸. 라운딩·밤 일정 전후로 편하게 들어갑니다.',
      badges:[{t:'남성전용',gold:true},{t:'1인 룸'}],
      priceFrom:null, priceUnit:'코스별 상담', hours:'11:00 ~ 새벽 02:00 (업체별)', dist2:'1군 레탄톤 · 벤탄 일대', place:'1군 중심가',
@@ -1113,7 +1123,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['팁 (업체별 상이)','추가 연장'],
      tips:['가라오케·저녁 일정 전후로 1군 안에서 바로 이동하기 좋습니다.','원하시는 스타일과 시간대를 말씀해 주시면 맞춤 업체로 바로 연결해 드립니다.']},
 
-    {id:'m6',reg:'hcm',dist:'7군',cat:'massage',name:'7군 푸미흥 남성전용 스파',en:'Phu My Hung Men’s Private Spa',wm:'M',
+    {id:'m6',img:'img/m6.jpg',reg:'hcm',dist:'7군',cat:'massage',name:'7군 푸미흥 남성전용 스파',en:'Phu My Hung Men’s Private Spa',wm:'M',
      desc:'푸미흥 조용한 1인 전용룸 케어. 한국어 소통과 예약이 편한 곳으로 연결합니다.',
      badges:[{t:'남성전용',gold:true},{t:'한국어'}],
      priceFrom:null, priceUnit:'코스별 상담', hours:'11:00 ~ 새벽 01:00 (업체별)', dist2:'7군 푸미흥', place:'7군 푸미흥',
@@ -1122,7 +1132,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['팁','추가 연장'],
      tips:['골프 라운딩이나 7군 착석식당 일정 뒤에 묶기 좋습니다.','총액과 팁 기준을 입장 전에 먼저 맞춰 드립니다.']},
 
-    {id:'m7',reg:'vt',dist:'시내',cat:'massage',name:'붕따우 남성전용 마사지',en:'Vung Tau Men’s Private Massage',wm:'V',
+    {id:'m7',img:'img/m7.jpg',reg:'vt',dist:'시내',cat:'massage',name:'붕따우 남성전용 마사지',en:'Vung Tau Men’s Private Massage',wm:'V',
      desc:'붕따우 시내·해변 인근 1인실 케어. 풀빌라·라운딩 일정에 맞춰 잡아 드립니다.',
      badges:[{t:'남성전용',gold:true},{t:'예약제'}],
      priceFrom:null, priceUnit:'코스별 상담', hours:'12:00 ~ 24:00 (업체별)', dist2:'붕따우 시내 · 해변 인근', place:'붕따우 시내',
@@ -1132,7 +1142,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['붕따우 1박 일정에서 저녁 식사 전후 피로 풀기 좋습니다.','차량 기사님과 동선을 맞춰 헛걸음 없이 연결해 드립니다.']},
 
     /* ---------------- 이발소 ---------------- */
-    {id:'b1',reg:'hcm',dist:'1군',cat:'barber',name:'킹럭셔리 이발소',en:'King Luxury Barbershop · Le Loi',wm:'K',
+    {id:'b1',img:'img/b1.jpg',reg:'hcm',dist:'1군',cat:'barber',name:'킹럭셔리 이발소',en:'King Luxury Barbershop · Le Loi',wm:'K',
      desc:'80개 프라이빗룸. 한국어 메뉴판, 카톡 예약, 팁 강요 없음.',
      badges:[{t:'추천',gold:true},{t:'카톡 예약'}],
      priceFrom:700000, priceUnit:'KING 90분', hours:'08:00 ~ 21:30 (지도 22:00)', dist2:'1군 · 72 Le Loi', place:'1군 다카시마야 맞은편',
@@ -1141,7 +1151,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['지정 관리사 +200,000동','2인 동시 코스 1,200,000동부터'],
      tips:['72 Lê Lợi, 다카시마야 맞은편입니다.','카드 결제가 되고, 공식 안내에 “팁 강요 없음”이 명시돼 있습니다.','마지막 입장은 21:45이니 늦게 가시면 전화로 확인하세요.']},
 
-    {id:'b2',reg:'hcm',dist:'1군',cat:'barber',name:'킹로열 이발소',en:'King Royal · Nguyen Thai Binh',wm:'R',
+    {id:'b2',img:'img/b2.jpg',reg:'hcm',dist:'1군',cat:'barber',name:'킹로열 이발소',en:'King Royal · Nguyen Thai Binh',wm:'R',
      desc:'같은 킹 그룹, 응우옌타이빈 거리. 90분 60만 동으로 가장 저렴합니다.',
      badges:[{t:'가성비'}],
      priceFrom:600000, priceUnit:'90분', hours:'08:00 ~ 22:30', dist2:'1군 · 145 Nguyen Thai Binh', place:'1군 응우옌타이빈',
@@ -1150,7 +1160,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['지정 관리사 추가금','팁 (강요 없음)'],
      tips:['응우옌타이빈 거리라 식사 동선과 붙이기 좋습니다.','22:30까지 운영으로 표기돼 있습니다.']},
 
-    {id:'b3',reg:'hcm',dist:'1군',cat:'barber',name:'루나 이발소',en:'Luna Barbershop · Calmette',wm:'L',
+    {id:'b3',img:'img/b3.jpg',reg:'hcm',dist:'1군',cat:'barber',name:'루나 이발소',en:'Luna Barbershop · Calmette',wm:'L',
      desc:'벤탄 도보 5분. 콤보 90분 50만 동, 캐리어 보관까지 무료.',
      badges:[{t:'가성비',gold:true},{t:'짐 보관'}],
      priceFrom:500000, priceUnit:'콤보 90분', hours:'08:00 ~ 22:00 (연중무휴)', dist2:'1군 · 130 Calmette', place:'1군 벤탄시장 도보 5분',
@@ -1159,7 +1169,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['팁 (마무리 100,000동 안팎)','별도 추가 코스'],
      tips:['08:30~22:00 가방·캐리어 무료 보관, 다음 날까지 가능합니다.','공항 가는 날 마지막 코스로 쓰기 좋습니다.']},
 
-    {id:'b4',reg:'hcm',dist:'1군',cat:'barber',name:'풀문 이발소',en:'Full Moon Barbershop · Calmette',wm:'F',
+    {id:'b4',img:'img/b4.jpg',reg:'hcm',dist:'1군',cat:'barber',name:'풀문 이발소',en:'Full Moon Barbershop · Calmette',wm:'F',
      desc:'칼멧 골목 두 지점. 90분 60만 동, 4핸드는 100만 동.',
      badges:[{t:'2개 지점'}],
      priceFrom:600000, priceUnit:'COMBO 1 · 90분', hours:'09:00 ~ 22:00', dist2:'1군 · 89 / 132 Calmette', place:'1군 벤탄 인근',
@@ -1169,7 +1179,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['1호점 89, 2호점 132 Calmette — 100m 거리라 대기 시 옮겨 앉기 좋습니다.','저녁 7시 이후·주말은 예약을 권합니다.']},
 
     /* ---------------- 풀빌라 ---------------- */
-    {id:'v1',reg:'hcm',dist:'2군',cat:'villa',name:'타오디엔 풀빌라',en:'Thao Dien Private Villa',wm:'T',
+    {id:'v1',img:'img/v1.jpg',reg:'hcm',dist:'2군',cat:'villa',name:'타오디엔 풀빌라',en:'Thao Dien Private Villa',wm:'T',
      desc:'6~9룸 프라이빗 풀·노래방·바비큐. 단체 워크숍에 맞는 규모.',
      badges:[{t:'단체',gold:true},{t:'프라이빗 풀'}],
      priceFrom:null, priceUnit:'1박 상담', hours:'체크인 14:00 / 아웃 12:00', dist2:'2군 타오디엔 일대', place:'2군 타오디엔',
@@ -1178,7 +1188,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['청소비·보증금 (업체별)','식음료·바비큐 재료'],
      tips:['빌라마다 예약금·취소 규정이 달라 확인 후 진행합니다.','최대 인원이 정해져 있어 실제 인원을 정확히 알려주세요.']},
 
-    {id:'v2',reg:'hcm',dist:'7군',cat:'villa',name:'푸미흥 빌라',en:'Phu My Hung Villa',wm:'P',
+    {id:'v2',img:'img/v2.jpg',reg:'hcm',dist:'7군',cat:'villa',name:'푸미흥 빌라',en:'Phu My Hung Villa',wm:'P',
      desc:'교민 타운 안. 식당·마트가 가까워 일정 짜기 편합니다.',
      badges:[{t:'한인타운'}],
      priceFrom:null, priceUnit:'1박 상담', hours:'체크인 14:00 / 아웃 12:00', dist2:'7군 푸미흥', place:'7군 푸미흥',
@@ -1187,7 +1197,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['청소비·보증금','식음료'],
      tips:['푸미흥은 한식당·마트가 가까워 장기 체류 단체에 편합니다.','공항에서 차 30분 내외입니다.']},
 
-    {id:'v3',reg:'hcm',dist:'1군',cat:'villa',name:'벤탄 시내 풀빌라',en:'Ben Thanh City Villa',wm:'B',
+    {id:'v3',img:'img/v3.jpg',reg:'hcm',dist:'1군',cat:'villa',name:'벤탄 시내 풀빌라',en:'Ben Thanh City Villa',wm:'B',
      desc:'시내 중심. 관광·식사 동선이 짧아 일정이 촘촘할 때 유리합니다.',
      badges:[{t:'시내 중심'}],
      priceFrom:null, priceUnit:'1박 상담', hours:'체크인 14:00 / 아웃 12:00', dist2:'1군 벤탄 인근', place:'1군 벤탄',
@@ -1196,7 +1206,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['청소비·보증금','식음료'],
      tips:['시내 빌라는 수가 적어 주말은 2~3주 전 마감되는 경우가 있습니다.','늦은 시간 소음 규정이 있는 빌라가 많으니 확인해 드립니다.']},
 
-    {id:'v4',reg:'vt',dist:'시내',cat:'villa',name:'붕따우 해변 풀빌라',en:'Vung Tau Beach Villa',wm:'V',
+    {id:'v4',img:'img/v4.jpg',reg:'vt',dist:'시내',cat:'villa',name:'붕따우 해변 풀빌라',en:'Vung Tau Beach Villa',wm:'V',
      desc:'바다 앞 프라이빗 풀. 1박 근교 여행으로 딱 맞는 규모.',
      badges:[{t:'오션뷰',gold:true}],
      priceFrom:null, priceUnit:'1박 상담', hours:'체크인 14:00 / 아웃 12:00', dist2:'붕따우 해변', place:'붕따우 시내 해변',
@@ -1205,7 +1215,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['청소비·보증금','식음료'],
      tips:['금요일·토요일은 요금이 오르고 마감도 빠릅니다.','리무진과 함께 잡으면 차량 동선이 깔끔합니다.']},
 
-    {id:'v5',reg:'vt',dist:'호짬',cat:'villa',name:'호짬 리조트 빌라',en:'Ho Tram Resort Villa',wm:'H',
+    {id:'v5',img:'img/v5.jpg',reg:'vt',dist:'호짬',cat:'villa',name:'호짬 리조트 빌라',en:'Ho Tram Resort Villa',wm:'H',
      desc:'골프장과 붙어 있어 라운딩 + 1박 조합이 좋습니다.',
      badges:[{t:'골프 연계'}],
      priceFrom:null, priceUnit:'1박 상담', hours:'체크인 15:00 / 아웃 12:00', dist2:'붕따우 호짬', place:'호짬 리조트 단지',
@@ -1215,7 +1225,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['호짬은 차량 없이 이동이 어려워 리무진을 함께 잡는 편이 좋습니다.','주말 티타임과 숙박을 같이 묶어야 자리가 나오는 경우가 많습니다.']},
 
     /* ---------------- 골프장 ---------------- */
-    {id:'g1',reg:'hcm',dist:'근교',cat:'golf',name:'빈펄 레만 골프',en:'Vinpearl Golf Leman · Cu Chi',wm:'V',
+    {id:'g1',img:'img/g1.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'빈펄 레만 골프',en:'Vinpearl Golf Leman · Cu Chi',wm:'V',
      desc:'쿠치, 시내에서 차 1시간 30분. 넓고 완만해 첫 라운딩에 무난합니다.',
      badges:[{t:'주중가',gold:true}],
      priceFrom:2500000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'쿠치 · 시내에서 1시간 30분', place:'호치민 근교 (쿠치)',
@@ -1224,7 +1234,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','식음료·클럽하우스','클럽 렌탈'],
      tips:['주말 티타임은 최소 일주일 전에 잡으세요.','4인 기준 카트 2대가 기본입니다.']},
 
-    {id:'g2',reg:'hcm',dist:'근교',cat:'golf',name:'트윈도브스 골프클럽',en:'Twin Doves Golf Club',wm:'T',
+    {id:'g2',img:'img/g2.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'트윈도브스 골프클럽',en:'Twin Doves Golf Club',wm:'T',
      desc:'관리 상태가 좋고 코스가 길어 실력자에게 인기 있는 곳.',
      badges:[{t:'추천',gold:true}],
      priceFrom:2700000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'빈즈엉 · 시내에서 1시간', place:'호치민 근교 (빈즈엉)',
@@ -1233,7 +1243,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','식음료','클럽 렌탈'],
      tips:['그린 스피드가 빠른 편이라 첫 홀에서 감을 잡으세요.','오전 티타임이 이동 동선에 유리합니다.']},
 
-    {id:'g3',reg:'hcm',dist:'근교',cat:'golf',name:'송베 골프리조트',en:'Song Be Golf Resort',wm:'S',
+    {id:'g3',img:'img/g3.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'송베 골프리조트',en:'Song Be Golf Resort',wm:'S',
      desc:'빈즈엉의 오래된 명문. 나무가 많아 코스가 아름답습니다.',
      badges:[{t:'명문'}],
      priceFrom:2750000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'빈즈엉 · 시내에서 50분', place:'호치민 근교 (빈즈엉)',
@@ -1242,7 +1252,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','식음료'],
      tips:['시내에서 가까워 오전 라운딩 후 오후 일정을 붙이기 좋습니다.']},
 
-    {id:'g4',reg:'hcm',dist:'근교',cat:'golf',name:'동나이 골프리조트',en:'Dong Nai Golf Resort · Trang Bom',wm:'D',
+    {id:'g4',img:'img/g4.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'동나이 골프리조트',en:'Dong Nai Golf Resort · Trang Bom',wm:'D',
      desc:'넓은 부지의 리조트형 코스. 주중 요금이 특히 좋습니다.',
      badges:[{t:'주중가',gold:true}],
      priceFrom:2200000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'동나이 · 시내에서 1시간 10분', place:'호치민 근교 (동나이)',
@@ -1251,7 +1261,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','식음료'],
      tips:['거리가 있어 왕복 차량을 함께 잡는 편이 편합니다.','주중 요금은 시즌 프로모션이 있어 예약 시점에 다시 확인합니다.']},
 
-    {id:'g5',reg:'hcm',dist:'근교',cat:'golf',name:'하모니 골프클럽',en:'Harmony Golf Club',wm:'H',
+    {id:'g5',img:'img/g5.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'하모니 골프클럽',en:'Harmony Golf Club',wm:'H',
      desc:'빈즈엉 신흥 코스. 넓은 페어웨이와 깔끔한 클럽하우스.',
      badges:[],
      priceFrom:2600000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'빈즈엉 · 시내에서 1시간', place:'호치민 근교 (빈즈엉)',
@@ -1260,7 +1270,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁','식음료'],
      tips:['신규 코스라 예약이 비교적 수월한 편입니다.']},
 
-    {id:'g6',reg:'hcm',dist:'근교',cat:'golf',name:'롱탄 골프클럽',en:'Long Thanh Golf Club',wm:'L',
+    {id:'g6',img:'img/g6.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'롱탄 골프클럽',en:'Long Thanh Golf Club',wm:'L',
      desc:'동나이 롱탄. 두 개 코스로 나뉘어 있어 선택의 폭이 넓습니다.',
      badges:[],
      priceFrom:2600000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'동나이 롱탄 · 시내에서 1시간', place:'호치민 근교 (롱탄)',
@@ -1269,7 +1279,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁','식음료'],
      tips:['코스 지정이 필요하면 미리 말씀해 주세요.']},
 
-    {id:'g7',reg:'vt',dist:'호짬',cat:'golf',name:'더 블러프 호짬',en:'The Bluffs Ho Tram Strip',wm:'B',
+    {id:'g7',img:'img/g7.jpg',reg:'vt',dist:'호짬',cat:'golf',name:'더 블러프 호짬',en:'The Bluffs Ho Tram Strip',wm:'B',
      desc:'바다를 끼고 도는 링크스. 베트남 남부에서 가장 인상적인 코스.',
      badges:[{t:'시그니처',gold:true}],
      priceFrom:3900000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'호짬 · 호치민에서 2시간', place:'붕따우 호짬',
@@ -1278,7 +1288,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁','식음료·리조트 이용료'],
      tips:['바람이 강한 날이 많아 클럽 선택을 여유 있게 하세요.','호짬 숙박과 묶으면 1박 2라운드가 편합니다.']},
 
-    {id:'g8',reg:'vt',dist:'시내',cat:'golf',name:'붕따우 파라다이스 골프',en:'Paradise Golf · Vung Tau',wm:'P',
+    {id:'g8',img:'img/g8.jpg',reg:'vt',dist:'시내',cat:'golf',name:'붕따우 파라다이스 골프',en:'Paradise Golf · Vung Tau',wm:'P',
      desc:'붕따우 시내 근접. 리무진으로 당일 왕복도 가능한 거리입니다.',
      badges:[{t:'당일 왕복'}],
      priceFrom:null, priceUnit:'18홀 상담', hours:'05:30 ~ 18:00', dist2:'붕따우 · 호치민에서 2시간', place:'붕따우',
@@ -1287,7 +1297,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁','식음료'],
      tips:['당일 왕복이면 새벽 출발이 라운딩 시간을 확보하기 좋습니다.','차량과 함께 견적을 내 드립니다.']},
 
-    {id:'g9',reg:'hcm',dist:'근교',cat:'golf',name:'떤선녓 골프클럽',en:'Tan Son Nhat Golf Course',wm:'T',
+    {id:'g9',img:'img/g9.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'떤선녓 골프클럽',en:'Tan Son Nhat Golf Course',wm:'T',
      desc:'공항 옆 36홀. 도착일 오후나 출국일 오전에 끼워 넣기 좋습니다.',
      badges:[{t:'공항 10분',gold:true}],
      priceFrom:2550000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'떤빈 · 공항에서 차 10분', place:'호치민 시내 (떤빈)',
@@ -1296,7 +1306,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','식음료'],
      tips:['공항에서 10분이라 도착일 오후 라운딩이 가능합니다.','클럽하우스에 짐 보관이 되므로 출국일 오전 라운딩도 무리 없습니다.']},
 
-    {id:'g10',reg:'hcm',dist:'근교',cat:'golf',name:'웨스트레이크 골프',en:'West Lakes Golf & Villas',wm:'W',
+    {id:'g10',img:'img/g10.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'웨스트레이크 골프',en:'West Lakes Golf & Villas',wm:'W',
      desc:'주중 요금이 낮아 라운드 수를 늘리고 싶은 단체에 좋습니다.',
      badges:[{t:'가성비',gold:true}],
      priceFrom:1700000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'호치민 근교 · 시내에서 1시간 내외', place:'호치민 근교',
@@ -1305,7 +1315,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['캐디팁 400,000~500,000동','식음료'],
      tips:['주중 170만 동대라 4라운드 일정의 총액을 크게 낮출 수 있습니다.','주말 요금은 시즌별로 다시 확인해 드립니다.']},
 
-    {id:'g11',reg:'hcm',dist:'근교',cat:'golf',name:'로열 롱안 골프',en:'Royal Long An Golf Club',wm:'R',
+    {id:'g11',img:'img/g11.jpg',reg:'hcm',dist:'근교',cat:'golf',name:'로열 롱안 골프',en:'Royal Long An Golf Club',wm:'R',
      desc:'롱안의 넓은 코스. 붕따우로 내려가는 길과 방향이 같습니다.',
      badges:[{t:'가성비'}],
      priceFrom:1900000, priceUnit:'18홀 · 1인', hours:'05:30 ~ 18:00', dist2:'롱안 · 시내에서 1시간', place:'호치민 근교 (롱안)',
@@ -1315,7 +1325,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['붕따우 방면으로 내려가는 첫 라운딩으로 넣기 좋습니다.','주중·주말 차이가 커서 일정 날짜를 먼저 알려주세요.']},
 
     /* ---------------- 렌트카 ---------------- */
-    {id:'c1',reg:'hcm',dist:'근교',cat:'rentcar',name:'공항 편도 픽드랍 · 7인승',en:'Airport Transfer · 7 Seater',wm:'A',
+    {id:'c1',img:'img/c1.jpg',reg:'hcm',dist:'근교',cat:'rentcar',name:'공항 편도 픽드랍 · 7인승',en:'Airport Transfer · 7 Seater',wm:'A',
      desc:'떤선녓 공항 ↔ 1군·7군 숙소. 기사 포함, 새벽 도착도 동일 요금.',
      badges:[{t:'24시간',gold:true}],
      priceFrom:700000, priceUnit:'편도', hours:'24시간', dist2:'떤선녓 공항 ↔ 시내', place:'호치민 시내',
@@ -1324,7 +1334,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['톨게이트 (구간별)','야간 할증 (업체별 확인)'],
      tips:['캐리어 4개 이상이면 9인승을 권합니다.','도착편은 항공기 지연 대기 조건을 확인해 드립니다.']},
 
-    {id:'c2',reg:'hcm',dist:'근교',cat:'rentcar',name:'9인승 리무진',en:'9-Seater Limousine',wm:'9',
+    {id:'c2',img:'img/c2.jpg',reg:'hcm',dist:'근교',cat:'rentcar',name:'9인승 리무진',en:'9-Seater Limousine',wm:'9',
      desc:'공항 ↔ 붕따우 편도 250만 동. 새벽 할증 없이 픽켓 마중.',
      badges:[{t:'추천',gold:true},{t:'새벽 할증 없음'}],
      priceFrom:2500000, priceUnit:'공항 ↔ 붕따우 편도', hours:'24시간', dist2:'호치민 ↔ 붕따우', place:'호치민 · 붕따우',
@@ -1333,7 +1343,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['톨게이트','기사 식대 (관행)'],
      tips:['새벽 5시 출발도 동일 요금입니다.','예약 시 항공편명·인원·캐리어 개수·숙소명을 알려주세요.','9인승이라도 골프백 8개 + 캐리어 8개는 한 대에 안 들어갑니다.']},
 
-    {id:'c3',reg:'hcm',dist:'근교',cat:'rentcar',name:'단체 버스 16·29인승',en:'Group Bus · 16 / 29 Seater',wm:'1',
+    {id:'c3',img:'img/c3.jpg',reg:'hcm',dist:'근교',cat:'rentcar',name:'단체 버스 16·29인승',en:'Group Bus · 16 / 29 Seater',wm:'1',
      desc:'골프 단체·워크숍용. 짐 적재까지 계산해서 배차합니다.',
      badges:[{t:'단체'}],
      priceFrom:null, priceUnit:'일정별 견적', hours:'일정별', dist2:'전 지역', place:'호치민 · 근교 · 붕따우',
@@ -1343,7 +1353,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      tips:['골프백 8개 + 캐리어 8개는 9인승 2대보다 29인승 1대가 저렴한 경우가 많습니다.','공항 날만 짐차를 따로 붙이는 방법도 있습니다.']},
 
     /* ---------------- 아오자이 투어 ---------------- */
-    {id:'a1',reg:'hcm',dist:'1군',cat:'aodai',name:'아오자이 주간 시티투어',en:'Ao Dai City Tour · Day',wm:'A',
+    {id:'a1',img:'img/a1.jpg',reg:'hcm',dist:'1군',cat:'aodai',name:'아오자이 주간 시티투어',en:'Ao Dai City Tour · Day',wm:'A',
      desc:'여성 라이더 1:1 오토바이. 아오자이 입고 벤탄·노트르담·카페 골목을 돕니다.',
      badges:[{t:'여성 라이더',gold:true},{t:'1:1'}],
      priceFrom:600000, priceUnit:'1인 · 3시간', hours:'08:00 ~ 17:00 (예약제)', dist2:'1군 벤탄 출발', place:'호치민 1군',
@@ -1352,7 +1362,7 @@ ul,ol{margin:0;padding:0;list-style:none}
      exc:['음료 · 입장료','팁 (선택)'],
      tips:['아오자이 사이즈를 미리 알려주시면 준비해 둡니다.','비 오는 날은 시간 변경이나 코스 축소로 대응합니다.']},
 
-    {id:'a2',reg:'hcm',dist:'1군',cat:'aodai',name:'아오자이 야간 푸드투어',en:'Ao Dai Night Food Tour',wm:'A',
+    {id:'a2',img:'img/a2.jpg',reg:'hcm',dist:'1군',cat:'aodai',name:'아오자이 야간 푸드투어',en:'Ao Dai Night Food Tour',wm:'A',
      desc:'해질 무렵 출발해 로컬 식당 4~5곳을 도는 코스. 사진이 제일 잘 나옵니다.',
      badges:[{t:'야간',gold:true},{t:'푸드'}],
      priceFrom:850000, priceUnit:'1인 · 4시간', hours:'17:00 ~ 22:00 (예약제)', dist2:'1군 벤탄 출발', place:'호치민 1군',
@@ -1432,7 +1442,9 @@ ul,ol{margin:0;padding:0;list-style:none}
     var priceMain = d.priceFrom==null ? (d.priceLabel||d.priceUnit||'상담 견적') : fmtVND(d.priceFrom)+'~';
     var sub = d.priceFrom==null ? (d.priceSub||'조건별 안내') : fmtKRW(d.priceFrom);
     return '<article class="card'+(d.cat==='pkg'?' pkgcard':'')+'" data-id="'+d.id+'" role="button" tabindex="0" aria-haspopup="dialog" style="--art-bg:'+ART[d.cat]+'">'
-      + '<div class="art"><span class="frame"></span>'
+      + '<div class="art'+(d.img?' has-img':'')+'">'
+      + '<img class="art-img" src="'+d.img+'" alt="'+esc(d.name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"><span class="art-shade"></span>'
+      + '<span class="frame"></span>'
       +   (d.cat==='pkg'?'<span class="ribbon">VIP PACKAGE</span>':'')
       +   '<span class="dist"'+(d.cat==='pkg'?' style="top:38px"':'')+'><i></i>'+(d.cat==='pkg'?'VIP 세트':esc(d.dist))+'</span>'
       +   '<span class="badges">'+b+'</span>'
@@ -1483,7 +1495,8 @@ ul,ol{margin:0;padding:0;list-style:none}
       ? '<span class="v">'+(d.priceLabel||d.priceUnit||'상담 견적')+'</span><span class="k">'+(d.priceSub||'조건을 받아 견적')+'</span>'
       : '<span class="v">'+fmtVND(d.priceFrom)+'~</span><span class="k">'+fmtKRW(d.priceFrom)+' · '+d.priceUnit+'</span>';
     return '<div class="sh-scroll">'
-      + '<div class="dh" style="--art-bg:'+ART[d.cat]+'">'
+      + '<div class="dh'+(d.img?' has-img':'') + '" style="--art-bg:'+ART[d.cat]+'">'
+      +   '<img class="art-img" src="'+d.img+'" alt="'+esc(d.name)+'" decoding="async" onerror="this.style.display=\'none\'"><span class="art-shade"></span>'
       +   '<span class="frame"></span><span class="wm">'+d.wm+'</span>'
       +   '<span class="cat" style="margin-top:20px"><i></i>'+CATNAME[d.cat]+' · '+(d.cat==='pkg'?'패키지':esc(d.dist))+'</span>'
       +   '<h2 id="mTitle">'+esc(d.name)+'</h2>'
