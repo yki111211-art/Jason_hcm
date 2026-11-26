@@ -451,6 +451,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-line{border:1px solid var(--line-2);color:var(--text)}
 .cta .fine{margin-top:14px;font-size:10.5px;color:rgba(242,236,223,.42)}
 
+/* ================= PRICE GUIDE CARDS (golf / karaoke 전용 페이지) ================= */
+.gcards{display:grid;gap:12px;grid-template-columns:1fr}
+.gcard{position:relative;display:flex;flex-direction:column;gap:5px;padding:18px;color:#f2ecdf;
+  border:1px solid rgba(191,160,99,.4);border-radius:12px;
+  background:linear-gradient(135deg,#0d2216 0%,#1c3a24 55%,#4b5e2c 100%)}
+.gcard.karaoke{background:linear-gradient(135deg,#1a1030 0%,#39204c 55%,#6a3a58 100%)}
+.gcard:active{transform:scale(.99)}
+.gcard b{font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:-.02em;color:#fbf7ee}
+.gcard .gs{font-size:11.5px;line-height:1.6;color:rgba(242,236,223,.74)}
+.gcard .glink{margin-top:6px;font-size:10px;letter-spacing:.16em;color:var(--gold-l)}
+
 /* footer */
 .foot{background:var(--ink);color:rgba(239,231,214,.7);padding:26px var(--pad) 22px}
 .foot .name{font-family:var(--latin);font-size:16px;letter-spacing:.16em;color:#f7f1e4}
@@ -746,6 +757,25 @@ ul,ol{margin:0;padding:0;list-style:none}
     <div class="empty" id="empty" hidden>
       <b>조건에 맞는 곳이 없습니다</b>
       구역이나 카테고리를 바꿔 보시거나, 아래 카톡·텔레그램으로 바로 문의해 주세요.
+    </div>
+  </section>
+
+  <!-- ============ PRICE GUIDES (golf / karaoke) ============ -->
+  <section class="sec guides" id="guides">
+    <span class="eyebrow">Price Guides</span>
+    <h2>골프 · 가라오케 전용 페이지</h2>
+    <p class="sub">가장 많이 확인하시는 두 가지만 따로 정리했습니다. 가격표와 포함 내역, 예약 요령까지.</p>
+    <div class="gcards">
+      <a class="gcard golf" href="golf.html">
+        <b>⛳ 호치민 골프 가격표</b>
+        <span class="gs">호치민·붕따우 11개 구장 18홀 그린피 · 캐디팁 · 전용 리무진</span>
+        <span class="glink">golf.html →</span>
+      </a>
+      <a class="gcard karaoke" href="karaoke.html">
+        <b>🎤 호치민 가라오케 주대</b>
+        <span class="gs">1군 한인 가라오케 3시간 세트 요금표 · 예약 요령</span>
+        <span class="glink">karaoke.html →</span>
+      </a>
     </div>
   </section>
 
