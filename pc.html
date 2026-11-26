@@ -424,6 +424,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
 .empty{font-size:13.5px;color:var(--muted)}
 
+/* ================= PRICE GUIDE BAR (golf / karaoke 전용 페이지) ================= */
+.guidebar{background:#131c28;border-bottom:1px solid rgba(191,160,99,.22);overflow-x:auto;scrollbar-width:none}
+.guidebar::-webkit-scrollbar{display:none}
+.guidebar .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+.guidebar .lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,231,214,.45);white-space:nowrap}
+.guidebar a{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 11px;border-radius:100px;
+  border:1px solid rgba(191,160,99,.4);color:#f3ecdd;white-space:nowrap;transition:.2s}
+.guidebar a:hover{background:rgba(191,160,99,.16);border-color:var(--gold);color:#fff}
+
 /* ================= PRICE GUIDE CARDS (golf / karaoke 전용 페이지) ================= */
 .gcards{display:grid;gap:14px;grid-template-columns:1fr}
 .gcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;color:#f2ecdf;
@@ -743,8 +752,6 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
       <a href="#list" data-tag="pkg">VIP 세트</a>
       <a href="#list" data-tag="karaoke">가라오케</a>
       <a href="#list" data-tag="golf">골프</a>
-      <a href="golf.html">⛳ 골프 가격표</a>
-      <a href="karaoke.html">🎤 가라오케 주대</a>
       <a href="#regions">지역 가이드</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#contact">이용 안내</a>
@@ -755,6 +762,16 @@ td .nm small{display:block;font-weight:400;font-size:11.5px;color:#9a958b;margin
     </div>
   </div>
 </header>
+
+<!-- ============ PRICE GUIDE BAR (golf / karaoke) ============ -->
+<div class="guidebar">
+  <div class="wrap">
+    <span class="lbl">가격표</span>
+    <a href="golf.html">⛳ 호치민 골프 가격표</a>
+    <a href="karaoke.html">🎤 호치민 가라오케 주대</a>
+    <a href="#guides">전용 페이지 안내</a>
+  </div>
+</div>
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">

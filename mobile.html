@@ -451,6 +451,14 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-line{border:1px solid var(--line-2);color:var(--text)}
 .cta .fine{margin-top:14px;font-size:10.5px;color:rgba(242,236,223,.42)}
 
+/* ================= PRICE GUIDE BAR / CARDS (golf / karaoke 전용 페이지) ================= */
+.guidebar{background:#131c28;border-bottom:1px solid rgba(191,160,99,.22);overflow-x:auto;scrollbar-width:none}
+.guidebar::-webkit-scrollbar{display:none}
+.guidebar .in{display:flex;align-items:center;gap:7px;padding:8px 14px}
+.guidebar .lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,231,214,.45);white-space:nowrap}
+.guidebar a{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:5px 10px;border-radius:100px;
+  border:1px solid rgba(191,160,99,.4);color:#f3ecdd;white-space:nowrap}
+
 /* ================= PRICE GUIDE CARDS (golf / karaoke 전용 페이지) ================= */
 .gcards{display:grid;gap:12px;grid-template-columns:1fr}
 .gcard{position:relative;display:flex;flex-direction:column;gap:5px;padding:18px;color:#f2ecdf;
@@ -680,6 +688,15 @@ ul,ol{margin:0;padding:0;list-style:none}
       상담
     </button>
   </header>
+
+  <!-- ============ PRICE GUIDE BAR (golf / karaoke) ============ -->
+  <div class="guidebar">
+    <div class="in">
+      <span class="lbl">가격표</span>
+      <a href="golf.html">⛳ 호치민 골프 가격표</a>
+      <a href="karaoke.html">🎤 호치민 가라오케 주대</a>
+    </div>
+  </div>
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
