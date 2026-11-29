@@ -355,6 +355,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .tag:hover{border-color:var(--gold);color:#fff;background:rgba(191,160,99,.14)}
 
+/* hero 2분할 CTA */
+.hero-split-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;max-width:430px}
+.hero-split-btns .btn{width:100%;height:46px;padding:0 10px;font-size:13.5px;letter-spacing:-.03em;border-radius:3px;white-space:nowrap}
+.hero-split-btns .btn-gold{color:#1a1408}
+@media (max-width:420px){.hero-split-btns{gap:8px}.hero-split-btns .btn{font-size:12px;padding:0 5px;letter-spacing:-.04em}}
+
 /* hero quote card */
 .quote-card{
   position:relative;background:linear-gradient(165deg,#fdfaf3,#f4eee0);
@@ -1029,6 +1035,11 @@ html.js .reveal.in{opacity:1;transform:none}
             <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6l3.2 3.2L11 2.4"/></svg></span>
             <span><b>카톡·텔레그램 1:1</b><span>한국어로 바로 연결</span></span>
           </div>
+        </div>
+
+        <div class="hero-split-btns">
+          <button class="btn btn-gold" type="button" data-consult>제이슨과 실시간 소통</button>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=128+Nguy%E1%BB%85n+Th%C3%A1i+B%C3%ACnh%2C+B%E1%BA%BFn+Th%C3%A0nh%2C+H%E1%BB%93+Ch%C3%AD+Minh&amp;query_place_id=ChIJi6CiAQAvdTERqb1WQNy419g" target="_blank" rel="noopener">오시는 길 (구글 지도)</a>
         </div>
 
         <div class="tags">
