@@ -1088,7 +1088,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><b id="stat-count">43</b><span>확인 업체·코스</span></div>
+      <div class="stat"><b id="stat-count">44</b><span>확인 업체·코스</span></div>
       <div class="stat"><b>9</b><span>카테고리</span></div>
       <div class="stat"><b>2</b><span>지역 · 8개 구역</span></div>
       <div class="stat"><b>사전<span style="font-size:13px">안내</span></b><span>렌트·빌라·골프</span></div>
@@ -1113,7 +1113,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <div class="f-row" id="districts" role="group" aria-label="구역 선택"></div>
     <div class="f-row" id="cats" role="group" aria-label="카테고리 선택"></div>
     <div class="f-sub">
-      <span class="res"><b id="resCount">40</b>개 <span id="resLabel">· 호치민 전체</span></span>
+      <span class="res"><b id="resCount">44</b>개 <span id="resLabel">· 호치민 전체</span></span>
       <span class="sort">정렬 <b>추천순</b> · 가격은 2026-11-25 확인</span>
     </div>
   </div>
@@ -1597,6 +1597,19 @@ html.js .reveal.in{opacity:1;transform:none}
      inc:['9인승 리무진 왕복','라운드 1회','해변 풀빌라 1박','마사지 또는 가라오케 1회'],
      exc:['캐디팁 40~50만 동','빌라 보증금 · 청소비','식음료'],
      tips:['6~12인은 리무진 2대 또는 16인승 버스로 배차합니다.','금요일 출발은 빌라 요금이 올라 평일 출발을 권합니다.','새벽 출발도 할증이 없어 오전 티타임을 잡기 좋습니다.']},
+
+    {id:'p4',img:'img/p4.jpg',reg:'hcm',dist:'전체',cat:'pkg',name:'공항 패스트트랙 + 호텔 픽업 원스톱',en:'Airport Fast Track + Hotel Pickup',wm:'04',
+     desc:'떤선녓 공항 입·출국 우선 통관부터 호텔 앞 픽업까지 한 번에. 피켓 마중으로 대기 없이 바로 이동합니다.',
+     badges:[{t:'입국·출국',gold:true},{t:'한화 결제 가능'},{t:'24시간'}],
+     priceFrom:null, priceLabel:'상담 견적', priceSub:'인원·등급·구간별', hours:'24시간 (새벽 도착 동일)', dist2:'떤선녓 공항 ↔ 호치민 시내', place:'떤선녓 국제공항 · 1군·7군·시내',
+     prices:[['입국 패스트트랙 (일반 / VIP)','상담','인원·도착시간·등급별'],
+             ['출국 패스트트랙','상담','보안검색 우선 레인'],
+             ['공항 → 호텔 7인승 카니발 (1·3·5군)',700000,'기사·유류·피켓 마중 포함'],
+             ['공항 → 호텔 7인승 카니발 (7군·2군)',800000,'기사·유류 포함'],
+             ['공항 → 호텔 9인승 리무진',900000,'캐리어 4개 이상 추천']],
+     inc:['공항 전담 직원 미팅 · 우선 심사 안내','도착장 피켓 마중 · 전용 차량','호텔 프런트 앞 하차 · 새벽 도착 동일','한화(원화) 결제 가능'],
+     exc:['비자 · e-Visa 수수료 (해당 시)','톨게이트 · 주차비 (구간별)'],
+     tips:['동화 환전 전이라도 원화(한화) 결제가 가능합니다.','입국 심사 줄이 1~2시간 넘게 밀리는 피크 시간대나 어르신·아이 동반 일정에 특히 편합니다.','항공편명·도착일·인원·캐리어 수·호텔명을 알려주시면 총액을 바로 맞춰 드립니다.']},
 
     /* ---------------- 가라오케 ---------------- */
     {id:'k1',img:'img/k1.jpg',reg:'hcm',dist:'1군',cat:'karaoke',name:'1군 한인 가라오케',en:'Korean Karaoke · Le Thanh Ton',wm:'K',
@@ -2098,7 +2111,7 @@ html.js .reveal.in{opacity:1;transform:none}
       +     (d.cat==='golf'
               ? '<p class="m-note">18홀 그린피 + 캐디피 + 1/2 카트 기준입니다. 캐디팁 40~50만 동은 현장 별도이고, 식사(중식) 포함 여부는 위 가격표에 적어 두었습니다.</p>'
               : d.cat==='pkg'
-              ? '<p class="m-note">패키지 금액은 표기된 1인 단가의 합산 예시입니다. 인원·라운드 수·숙소에 따라 다시 계산해 확정해 드립니다.</p>'
+              ? '<p class="m-note">패키지 금액은 표기 단가를 기준으로 한 예시입니다. 인원·일정·구간에 따라 다시 계산해 확정해 드립니다.</p>'
               : d.priceFrom!=null
               ? '<p class="m-note">표기 금액은 2026-11-25 확인 기준입니다. 시즌·인원·룸 타입에 따라 달라질 수 있으며, 예약 시 총액을 다시 확인해 드립니다.</p>'
               : '<p class="m-note">이 업체는 룸·인원·시즌에 따라 요금이 달라져 조건을 받아 견적을 드립니다. 아래 문의로 날짜와 인원을 보내주세요.</p>')
