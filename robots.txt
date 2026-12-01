@@ -5,4 +5,4 @@ Allow: /
 User-agent: Daumoa
 Allow: /
 
-Sitemap: https://yki111211-art.github.io/Jason_hcm/sitemap.xml
+Sitemap: https://saigonjason.com/sitemap.xml
