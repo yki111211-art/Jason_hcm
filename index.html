@@ -460,7 +460,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .gcard b{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:-.02em;color:#fbf7ee}
 .gcard .gs{font-size:12.5px;line-height:1.65;color:rgba(242,236,223,.74)}
 .gcard .glink{margin-top:8px;font-size:11px;letter-spacing:.16em;color:var(--gold-l)}
-@media (min-width:760px){.gcards{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){.gcards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.gcard.guide{background:linear-gradient(135deg,#1b1a16 0%,#3a3527 55%,#5d512f 100%)}
 
 /* ============ LIST ============ */
 .section{padding:clamp(48px,7vw,84px) 0}
@@ -945,6 +946,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <a href="#list" data-tag="pkg">VIP 세트</a>
       <a href="#regions">지역 가이드</a>
       <a href="#faq">자주 묻는 질문</a>
+      <a href="guide">📖 이용 가이드</a>
       <a href="#contact">이용 안내</a>
     </nav>
     <div class="actions">
@@ -958,9 +960,10 @@ html.js .reveal.in{opacity:1;transform:none}
 <div class="guidebar">
   <div class="wrap">
     <span class="lbl">가격표</span>
-    <a href="golf.html">⛳ 호치민 골프 가격표</a>
-    <a href="karaoke.html">🎤 호치민 가라오케 주대</a>
+    <a href="golf">⛳ 호치민 골프 가격표</a>
+    <a href="karaoke">🎤 호치민 가라오케 주대</a>
     <a href="#guides">전용 페이지 안내</a>
+    <a href="guide">📖 이용 가이드</a>
   </div>
 </div>
 
@@ -1144,22 +1147,28 @@ html.js .reveal.in{opacity:1;transform:none}
     <div class="section-head">
       <div>
         <span class="eyebrow">Price Guides</span>
-        <h2 style="margin-top:14px">골프 그린피 · 가라오케 주대 전용 페이지</h2>
-        <p>가장 많이 확인하시는 두 가지만 따로 정리했습니다. 가격표와 포함 내역, 예약 요령까지 한 페이지에 담았습니다.</p>
+        <h2 style="margin-top:14px">골프 그린피 · 가라오케 주대 · 이용 가이드</h2>
+        <p>가장 많이 확인하시는 세 가지를 따로 정리했습니다. 가격표와 포함 내역, 차량 시세, 공항 픽업 요령까지 한 페이지에 담았습니다.</p>
       </div>
     </div>
     <div class="gcards">
-      <a class="gcard golf" href="golf.html">
+      <a class="gcard golf" href="golf">
         <span class="gicon" aria-hidden="true">⛳</span>
         <b>호치민 골프 가격표</b>
         <span class="gs">호치민·붕따우 11개 구장 18홀 그린피(캐디피·1/2카트 포함) · 캐디팁 · 골프 전용 리무진</span>
-        <span class="glink">golf.html →</span>
+        <span class="glink">golf →</span>
       </a>
-      <a class="gcard karaoke" href="karaoke.html">
+      <a class="gcard karaoke" href="karaoke">
         <span class="gicon" aria-hidden="true">🎤</span>
         <b>호치민 가라오케 주대</b>
         <span class="gs">1군 한인 가라오케 3시간 세트 요금표(1인 460만 ~ 5인 1,320만 동) · 예약 요령</span>
-        <span class="glink">karaoke.html →</span>
+        <span class="glink">karaoke →</span>
+      </a>
+      <a class="gcard guide" href="guide">
+        <span class="gicon" aria-hidden="true">📖</span>
+        <b>호치민 이용 가이드</b>
+        <span class="gs">골프 18홀 비용과 포함 내역 · 9인승 리무진·카니발 시세 · 공항 패스트트랙과 호텔 픽업 이용법</span>
+        <span class="glink">guide →</span>
       </a>
     </div>
   </div>
