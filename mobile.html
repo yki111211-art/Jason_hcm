@@ -348,7 +348,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .res .s{font-size:11px;color:#9a958b}
 
 /* ================= CARDS (1 column) ================= */
-#list,#regions,#faq,#contact{scroll-margin-top:calc(var(--hdr) + 62px)}
+#list,#regions,#faq,#contact,#event{scroll-margin-top:calc(var(--hdr) + 62px)}
 .list{padding:0 var(--pad) 6px}
 .card{position:relative;display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;
   overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px;transition:transform .16s ease,box-shadow .16s ease}
@@ -559,6 +559,45 @@ ul,ol{margin:0;padding:0;list-style:none}
 .ptable tr.sum td{background:rgba(191,160,99,.09)}
 .ptable tr.sum .amt{color:var(--gold-d)}
 .m-note{margin-top:8px;font-size:10.5px;line-height:1.65;color:#9a958b}
+
+/* ============ 🎁 RESERVATION EVENT ============ */
+.evbar{padding:13px var(--pad) 2px}
+.ev-card{
+  padding:13px 14px 14px;border-radius:14px;
+  border:1px solid rgba(191,160,99,.5);
+  background:radial-gradient(120% 160% at 96% 0%,rgba(191,160,99,.22),transparent 60%),
+             linear-gradient(160deg,#fdf8ec 0%,#f5ecd8 100%);
+  box-shadow:0 14px 28px -22px rgba(0,0,0,.9);
+}
+.ev-head{display:flex;align-items:center;gap:9px}
+.ev-gift{font-size:18px;line-height:1;flex:none}
+.ev-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ev-tt b{font-family:var(--serif);font-size:15.5px;letter-spacing:-.02em;color:var(--ink)}
+.ev-tt small{font-size:10.5px;letter-spacing:.01em;color:#6d6a63}
+.ev-tt small b{font-family:var(--sans);font-size:10.5px;font-weight:600;color:var(--gold-d)}
+.ev-items{display:grid;gap:7px;margin-top:9px}
+.ev-item{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;
+  border:1px solid rgba(191,160,99,.34);background:rgba(255,255,255,.72);
+}
+.ev-item:active{background:rgba(191,160,99,.14)}
+.ev-ico{font-size:15px;line-height:1;flex:none}
+.ev-tx{display:flex;flex-direction:column;gap:1px;text-align:left;min-width:0}
+.ev-tx b{font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--gold-d)}
+.ev-tx span{font-size:12.5px;color:#16202b;letter-spacing:-.01em}
+.ev-tx em{font-style:normal;font-weight:700;color:#8f7639;border-bottom:1px solid rgba(191,160,99,.7)}
+.ev-cta{margin-top:9px;font-size:12px;line-height:1.65;color:rgba(242,236,223,.8)}
+.ev-cta b{color:#fff}
+.ev-cta em{font-style:normal;font-weight:700;color:var(--gold-l)}
+.m-event{
+  display:flex;gap:8px;align-items:flex-start;margin-top:9px;padding:9px 11px;border-radius:8px;
+  border:1px solid rgba(191,160,99,.4);border-left:3px solid var(--gold);
+  background:linear-gradient(90deg,rgba(191,160,99,.15),rgba(191,160,99,.03));
+  font-size:11.5px;line-height:1.65;color:#4a463c;
+}
+.m-event .evg{font-size:13px;line-height:1.4;flex:none}
+.m-event b{color:#161f2a}
+.m-event em{font-style:normal;font-weight:700;color:var(--gold-d)}
 .inc li,.exc li,.m-tips li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.6;color:#3d444c;margin-top:6px}
 .inc li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:4px;border-left:1.5px solid #3f7f63;border-bottom:1.5px solid #3f7f63;transform:rotate(-45deg)}
 .exc li::before{content:"";position:absolute;left:3px;top:11px;width:7px;height:1.4px;background:#b08a7e}
@@ -703,6 +742,7 @@ ul,ol{margin:0;padding:0;list-style:none}
       <span class="lbl">가격표</span>
       <a href="golf">⛳ 호치민 골프 가격표</a>
       <a href="karaoke">🎤 호치민 가라오케 주대</a>
+      <a href="#event">🎁 예약 이벤트</a>
       <a href="guide">📖 이용 가이드</a>
     </div>
   </div>
@@ -731,6 +771,29 @@ ul,ol{margin:0;padding:0;list-style:none}
       <button class="tag" data-tag="rentcar">#붕따우 리무진</button>
       <button class="tag" data-tag="villa">#풀빌라</button>
       <button class="tag" data-tag="barber">#이발소</button>
+    </div>
+  </section>
+
+  <!-- ============ 🎁 RESERVATION EVENT ============ -->
+  <section class="evbar" id="event" aria-label="예약 이벤트">
+    <div class="ev-card">
+      <div class="ev-head">
+        <span class="ev-gift" aria-hidden="true">🎁</span>
+        <span class="ev-tt">
+          <b>예약 이벤트</b>
+          <small>사이공 제이슨으로 예약하시면 · 카톡 <b>daepae01</b></small>
+        </span>
+      </div>
+      <div class="ev-items">
+        <a class="ev-item" href="#list" data-tag="massage">
+          <span class="ev-ico" aria-hidden="true">💆</span>
+          <span class="ev-tx"><b>마사지</b><span>예약 시 <em>10% 할인</em></span></span>
+        </a>
+        <a class="ev-item" href="#list" data-tag="karaoke">
+          <span class="ev-ico" aria-hidden="true">🎤</span>
+          <span class="ev-tx"><b>가라오케</b><span>예약 시 <em>소주 1병 또는 맥주 4병</em> 서비스</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -923,6 +986,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     <span class="eyebrow on-dark">Contact</span>
     <h2>날짜와 인원만 주시면,<br>나머지는 제가 맞춰 놓겠습니다.</h2>
     <p>카카오톡 <b>daepae01</b> · 텔레그램 <b>@jason_hcm</b><br>호텔 픽업, 골프 티타임, 붕따우 차량까지 한 번에.</p>
+    <p class="ev-cta">🎁 <b>예약 이벤트</b> — 마사지 예약 시 <em>10% 할인</em> · 가라오케 예약 시 <em>소주 1병 또는 맥주 4병</em> 서비스</p>
     <!--QUOTE:HTML-->
   <!-- ============ 간편 견적 신청 ============ -->
   <div class="qf-card" id="quote">
@@ -1692,6 +1756,11 @@ ul,ol{margin:0;padding:0;list-style:none}
       + '</div>'
       + '<div class="db">'
       +   '<p class="d-lede">'+esc(d.desc)+'</p>'
+      +   (d.cat==='massage'
+              ? '<div class="m-event"><span class="evg" aria-hidden="true">🎁</span><span><b>예약 이벤트</b> · 사이공 제이슨으로 예약하시면 <em>10% 할인</em>됩니다. 예약할 때 카톡 <b>daepae01</b>로 ‘마사지 10% 이벤트’를 말씀해 주세요.</span></div>'
+              : d.cat==='karaoke'
+              ? '<div class="m-event"><span class="evg" aria-hidden="true">🎁</span><span><b>예약 이벤트</b> · 사이공 제이슨으로 예약하시면 <em>소주 1병 또는 맥주 4병</em>을 서비스로 드립니다. 예약할 때 카톡 <b>daepae01</b>로 말씀해 주세요.</span></div>'
+              : '')
       +   '<div class="qp"><div><span class="lb">시작 요금</span>'+priceLine+'</div></div>'
       +   '<div class="m-sec"><h3><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h9"/></svg>가격표</h3>'
       +     '<table class="ptable"><tbody>'+rows+'</tbody></table>'
