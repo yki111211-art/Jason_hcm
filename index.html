@@ -1517,10 +1517,10 @@ html.js .reveal.in{opacity:1;transform:none}
           <li><a href="#list" data-foot-cat="seated">착석식당</a></li>
           <li><a href="#list" data-foot-cat="massage">마사지 · 찜질방</a></li>
           <li><a href="#list" data-foot-cat="barber">이발소</a></li>
-          <li><a href="#list" data-foot-cat="villa">풀빌라</a></li>
+          <li><a href="villa">풀빌라</a></li>
           <li><a href="#list" data-foot-cat="golf">골프장</a></li>
           <li><a href="#list" data-foot-cat="sgolf">스크린골프</a></li>
-          <li><a href="#list" data-foot-cat="rentcar">렌트카 · 리무진</a></li>
+          <li><a href="rentcar">렌트카 · 리무진</a></li>
           <li><a href="#list" data-foot-cat="aodai">아오자이 투어</a></li>
         </ul>
       </div>
@@ -2261,7 +2261,12 @@ html.js .reveal.in{opacity:1;transform:none}
   document.addEventListener('click', function(e){
     var t = e.target;
     var card = t.closest ? t.closest('.card') : null;
-    if(card && card.dataset.id){ openModal(DATA.filter(function(d){return d.id===card.dataset.id;})[0]); return; }
+    if(card && card.dataset.id){
+      var _d = DATA.filter(function(d){return d.id===card.dataset.id;})[0];
+      var _page = _d && (_d.cat==='villa' ? 'villa' : _d.cat==='rentcar' ? 'rentcar' : _d.id==='p4' ? 'fast-track' : null);
+      if(_page){ window.location.href = _page; return; }
+      openModal(_d); return;
+    }
 
     if(t.closest('[data-consult]')){ e.preventDefault();
       if($('#overlay').classList.contains('open')) closeModal();
