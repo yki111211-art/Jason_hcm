@@ -11,6 +11,62 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-587E4RESP4');
 </script>
+<!-- GA4 문의 클릭 추적 (카카오톡·텔레그램) -->
+<script>
+(function(){
+  function clean(s){ return (s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 60); }
+  function track(method, action, url, text){
+    try{
+      if(typeof gtag !== 'function') return;
+      gtag('event', 'contact_click', {
+        method: method,
+        action: action,
+        link_url: url || '',
+        link_text: clean(text),
+        page_path: location.pathname
+      });
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+
+    var a = t.closest('a[href]');
+    if(a){
+      var raw = a.getAttribute('href') || '';
+      var href = a.href || raw;
+      var label = a.textContent || a.getAttribute('aria-label') || '';
+      if(/^(?:https?:)?\/\/(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(raw) ||
+         /^(?:https?:)?\/\/(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(href)){
+        track('telegram', 'link', href, label); return;
+      }
+      if(/kakao\.com|kakaotalk|open\.kakao/i.test(raw) || /kakao\.com|kakaotalk|open\.kakao/i.test(href)){
+        track('kakao', 'link', href, label); return;
+      }
+      if(/#contact\s*$/i.test(href)){
+        if(/카톡|카카오|kakao/i.test(label)){ track('kakao', 'cta', href, label); return; }
+        if(/텔레그램|telegram/i.test(label)){ track('telegram', 'cta', href, label); return; }
+      }
+    }
+
+    var cp = t.closest('[data-copy]');
+    if(cp){
+      var v = cp.getAttribute('data-copy') || '';
+      if(/daepae/i.test(v)){ track('kakao', 'copy', '', 'daepae01'); return; }
+      if(/jason_hcm/i.test(v)){ track('telegram', 'copy', 'https://t.me/jason_hcm', '@jason_hcm'); return; }
+      return;
+    }
+
+    var cs = t.closest('[data-consult]');
+    if(cs){
+      var cl = cs.textContent || cs.getAttribute('aria-label') || '';
+      if(/카톡|카카오|kakao/i.test(cl)){ track('kakao', 'consult_modal', '', cl); return; }
+      if(/텔레그램|telegram/i.test(cl)){ track('telegram', 'consult_modal', '', cl); return; }
+      track('consult', 'consult_modal', '', cl);
+    }
+  }, true);
+})();
+</script>
 <title>호치민 첫 방문 필수 팁 — 환전·그랩·유심·날씨 | SAIGON JASON</title>
 <meta name="description" content="공항 환전은 30만 동만, 그랩은 T2 B차선 10~12번 기둥에서 앱으로만. 유심은 여권 원본 필요·eSIM 대안. 12월 낮 32도·밤 24도, 강수 41mm. 출발 전 정리할 네 가지.">
 <link rel="canonical" href="https://saigonjason.com/guide/first-visit">

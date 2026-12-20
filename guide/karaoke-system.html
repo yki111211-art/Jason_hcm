@@ -11,6 +11,62 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-587E4RESP4');
 </script>
+<!-- GA4 문의 클릭 추적 (카카오톡·텔레그램) -->
+<script>
+(function(){
+  function clean(s){ return (s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 60); }
+  function track(method, action, url, text){
+    try{
+      if(typeof gtag !== 'function') return;
+      gtag('event', 'contact_click', {
+        method: method,
+        action: action,
+        link_url: url || '',
+        link_text: clean(text),
+        page_path: location.pathname
+      });
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+
+    var a = t.closest('a[href]');
+    if(a){
+      var raw = a.getAttribute('href') || '';
+      var href = a.href || raw;
+      var label = a.textContent || a.getAttribute('aria-label') || '';
+      if(/^(?:https?:)?\/\/(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(raw) ||
+         /^(?:https?:)?\/\/(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(href)){
+        track('telegram', 'link', href, label); return;
+      }
+      if(/kakao\.com|kakaotalk|open\.kakao/i.test(raw) || /kakao\.com|kakaotalk|open\.kakao/i.test(href)){
+        track('kakao', 'link', href, label); return;
+      }
+      if(/#contact\s*$/i.test(href)){
+        if(/카톡|카카오|kakao/i.test(label)){ track('kakao', 'cta', href, label); return; }
+        if(/텔레그램|telegram/i.test(label)){ track('telegram', 'cta', href, label); return; }
+      }
+    }
+
+    var cp = t.closest('[data-copy]');
+    if(cp){
+      var v = cp.getAttribute('data-copy') || '';
+      if(/daepae/i.test(v)){ track('kakao', 'copy', '', 'daepae01'); return; }
+      if(/jason_hcm/i.test(v)){ track('telegram', 'copy', 'https://t.me/jason_hcm', '@jason_hcm'); return; }
+      return;
+    }
+
+    var cs = t.closest('[data-consult]');
+    if(cs){
+      var cl = cs.textContent || cs.getAttribute('aria-label') || '';
+      if(/카톡|카카오|kakao/i.test(cl)){ track('kakao', 'consult_modal', '', cl); return; }
+      if(/텔레그램|telegram/i.test(cl)){ track('telegram', 'consult_modal', '', cl); return; }
+      track('consult', 'consult_modal', '', cl);
+    }
+  }, true);
+})();
+</script>
 <title>호치민 1군 가라오케 시스템 &amp; 바가지 피하는 법 | SAIGON JASON</title>
 <meta name="description" content="1군 한인 가라오케 3시간 세트 총액 1인 460만·2인 675만·3인 725만·4인 940만·5인 1,320만 동. 주대·VAT 10%·마담·웨이터·도우미 포함. 워크인 바가지 5가지 주의점.">
 <link rel="canonical" href="https://saigonjason.com/guide/karaoke-system">
