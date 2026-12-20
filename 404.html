@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 <title>SAIGON JASON · 사이공 제이슨 (주소가 이전되었습니다)</title>
 <link rel="canonical" href="https://saigonjason.com/">
-<meta http-equiv="refresh" content="2; url=https://saigonjason.com/">
+<meta http-equiv="refresh" content="0;url=https://saigonjason.com/">
 <style>
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b111a;color:#f2ecdf;
        font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -23,13 +23,14 @@
   .fine{margin-top:16px;font-size:11px;color:rgba(242,236,223,.45)}
 </style>
 <script>
-/* 옛 경로를 새 주소의 같은 페이지로 넘긴다. 예) /Jason_hcm/pc.html → https://saigonjason.com/pc */
+/* 옛 경로를 새 주소의 같은 페이지로 넘긴다. 예) /Jason_hcm/villa.html → https://saigonjason.com/villa */
 (function(){
   var base = 'https://saigonjason.com';
   var p = location.pathname.replace(/^\/Jason_hcm\/?/, '').replace(/\/index\.html$/, '').replace(/\.html$/, '');
-  if (p === '' || p === 'index') { location.replace(base + '/'); return; }
-  var map = { pc:'/pc', mobile:'/mobile', golf:'/golf', karaoke:'/karaoke', guide:'/guide' };
-  location.replace(base + (map[p] || '/' + p));
+  var target = (p === '' || p === 'index') ? base + '/' : base + '/' + p;
+  var c = document.querySelector('link[rel="canonical"]');
+  if (c) c.setAttribute('href', target);
+  window.location.replace(target);
 })();
 </script>
 </head>
