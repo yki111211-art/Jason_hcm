@@ -11,26 +11,82 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-587E4RESP4');
 </script>
-<title>호치민 패스트트랙 · 떤선녓 공항 입국·출국 + 호텔 픽업 | SAIGON JASON</title>
-<meta name="description" content="호치민 떤선녓 공항 패스트트랙 입국 25,000원부터. 입국·출국 우선 통관, 전담 직원 미팅, 피켓 마중, 호텔 픽업 차량(카니발 70만 동~)까지 원스톱. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.">
+<!-- GA4 문의 클릭 추적 (카카오톡·텔레그램) -->
+<script>
+(function(){
+  function clean(s){ return (s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 60); }
+  function track(method, action, url, text){
+    try{
+      if(typeof gtag !== 'function') return;
+      gtag('event', 'contact_click', {
+        method: method,
+        action: action,
+        link_url: url || '',
+        link_text: clean(text),
+        page_path: location.pathname
+      });
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+
+    var a = t.closest('a[href]');
+    if(a){
+      var raw = a.getAttribute('href') || '';
+      var href = a.href || raw;
+      var label = a.textContent || a.getAttribute('aria-label') || '';
+      if(/^(?:https?:)?\/\/(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(raw) ||
+         /^(?:https?:)?\/\/(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(href)){
+        track('telegram', 'link', href, label); return;
+      }
+      if(/kakao\.com|kakaotalk|open\.kakao/i.test(raw) || /kakao\.com|kakaotalk|open\.kakao/i.test(href)){
+        track('kakao', 'link', href, label); return;
+      }
+      if(/#contact\s*$/i.test(href)){
+        if(/카톡|카카오|kakao/i.test(label)){ track('kakao', 'cta', href, label); return; }
+        if(/텔레그램|telegram/i.test(label)){ track('telegram', 'cta', href, label); return; }
+      }
+    }
+
+    var cp = t.closest('[data-copy]');
+    if(cp){
+      var v = cp.getAttribute('data-copy') || '';
+      if(/daepae/i.test(v)){ track('kakao', 'copy', '', 'daepae01'); return; }
+      if(/jason_hcm/i.test(v)){ track('telegram', 'copy', 'https://t.me/jason_hcm', '@jason_hcm'); return; }
+      return;
+    }
+
+    var cs = t.closest('[data-consult]');
+    if(cs){
+      var cl = cs.textContent || cs.getAttribute('aria-label') || '';
+      if(/카톡|카카오|kakao/i.test(cl)){ track('kakao', 'consult_modal', '', cl); return; }
+      if(/텔레그램|telegram/i.test(cl)){ track('telegram', 'consult_modal', '', cl); return; }
+      track('consult', 'consult_modal', '', cl);
+    }
+  }, true);
+})();
+</script>
+<title>호치민 패스트트랙 | 떤선녓(탄손누트) 공항 입국·출국·VIP 패스트트랙 + 호텔 픽업 | SAIGON JASON</title>
+<meta name="description" content="호치민 패스트트랙 — 떤선녓(탄손누트) 공항 입국 패스트트랙 1인 25,000원부터. 호치민 입국 패스트트랙(일반·VIP), 출국 패스트트랙(스탠다드·보안검색 포함 프리미엄), 우선 체크인을 전담 직원 미팅·피켓 마중으로 진행하고 호텔 픽업 차량(카니발 70만·80만 동, 9인승 90만 동)과 연계합니다. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.">
 <link rel="canonical" href="https://saigonjason.com/fast-track">
-<meta name="keywords" content="호치민 패스트트랙, 떤선녓 공항 패스트트랙, 호치민 공항 픽업, 베트남 입국 패스트트랙, 호치민 공항 마중, 사이공 제이슨">
+<meta name="keywords" content="호치민 패스트트랙, 떤선녓 공항 패스트트랙, 탄손누트 공항 패스트트랙, 호치민 입국 패스트트랙, 호치민 출국 패스트트랙, 호치민 VIP 패스트트랙, 떤선녓 입국 패스트트랙, VIP 패스트트랙, 호치민 공항 픽업, 베트남 입국 패스트트랙, 호치민 공항 마중, 사이공 제이슨">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="SAIGON JASON · 제이슨 실장">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAIGON JASON · 사이공 제이슨">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="호치민 패스트트랙 · 떤선녓 공항 입국·출국 + 호텔 픽업 | SAIGON JASON">
-<meta property="og:description" content="호치민 떤선녓 공항 패스트트랙 입국 25,000원부터. 입국·출국 우선 통관, 전담 직원 미팅, 피켓 마중, 호텔 픽업 차량(카니발 70만 동~)까지 원스톱. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.">
+<meta property="og:title" content="호치민 패스트트랙 | 떤선녓(탄손누트) 공항 입국·출국·VIP 패스트트랙 + 호텔 픽업 | SAIGON JASON">
+<meta property="og:description" content="호치민 패스트트랙 — 떤선녓(탄손누트) 공항 입국 패스트트랙 1인 25,000원부터. 호치민 입국 패스트트랙(일반·VIP), 출국 패스트트랙(스탠다드·보안검색 포함 프리미엄), 우선 체크인을 전담 직원 미팅·피켓 마중으로 진행하고 호텔 픽업 차량(카니발 70만·80만 동, 9인승 90만 동)과 연계합니다. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.">
 <meta property="og:url" content="https://saigonjason.com/fast-track">
 <meta property="og:image" content="https://saigonjason.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SAIGON JASON · 호치민 · 붕따우 컨시어지">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="호치민 패스트트랙 · 떤선녓 공항 입국·출국 + 호텔 픽업 | SAIGON JASON">
-<meta name="twitter:description" content="호치민 떤선녓 공항 패스트트랙 입국 25,000원부터. 입국·출국 우선 통관, 전담 직원 미팅, 피켓 마중, 호텔 픽업 차량(카니발 70만 동~)까지 원스톱. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.">
+<meta name="twitter:title" content="호치민 패스트트랙 | 떤선녓(탄손누트) 공항 입국·출국·VIP 패스트트랙 + 호텔 픽업 | SAIGON JASON">
+<meta name="twitter:description" content="호치민 패스트트랙 — 떤선녓(탄손누트) 공항 입국 패스트트랙 1인 25,000원부터. 호치민 입국 패스트트랙(일반·VIP), 출국 패스트트랙(스탠다드·보안검색 포함 프리미엄), 우선 체크인을 전담 직원 미팅·피켓 마중으로 진행하고 호텔 픽업 차량(카니발 70만·80만 동, 9인승 90만 동)과 연계합니다. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.">
 <meta name="twitter:image" content="https://saigonjason.com/og-image.png">
 <!-- 검색엔진 소유확인 -->
 <meta name="google-site-verification" content="bwMk02Zfi4fKBiHX3O_eZtjLAYJnPF7Z0agIZk-ZrZ8">
@@ -43,9 +99,10 @@ gtag('config', 'G-587E4RESP4');
     {
       "@type": "Service",
       "@id": "https://saigonjason.com/fast-track#service",
-      "name": "호치민 패스트트랙",
+      "name": "호치민 패스트트랙 — 떤선녓(탄손누트) 공항 입국·출국·VIP 패스트트랙",
+      "serviceType": "호치민 입국 패스트트랙 · 호치민 출국 패스트트랙 · VIP 패스트트랙 · 우선 체크인",
       "url": "https://saigonjason.com/fast-track",
-      "description": "호치민 떤선녓 공항 패스트트랙 입국 25,000원부터. 입국·출국 우선 통관, 전담 직원 미팅, 피켓 마중, 호텔 픽업 차량(카니발 70만 동~)까지 원스톱. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.",
+      "description": "호치민 패스트트랙 — 떤선녓(탄손누트) 공항 입국 패스트트랙 1인 25,000원부터. 호치민 입국 패스트트랙(일반·VIP), 출국 패스트트랙(스탠다드·보안검색 포함 프리미엄), 우선 체크인을 전담 직원 미팅·피켓 마중으로 진행하고 호텔 픽업 차량(카니발 70만·80만 동, 9인승 90만 동)과 연계합니다. 24시간·새벽 도착 동일, 한화 결제 가능. 카톡 daepae01 · 텔레그램 @jason_hcm.",
       "provider": {
         "@type": "ProfessionalService",
         "@id": "https://saigonjason.com/#business",
@@ -79,7 +136,14 @@ gtag('config', 'G-587E4RESP4');
       ],
       "availableLanguage": [
         "ko"
-      ]
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "호치민 입국 패스트트랙 (일반·스탠다드)",
+        "price": "25000",
+        "priceCurrency": "KRW",
+        "description": "입국 패스트트랙 일반(스탠다드) 1인 기준부터. 입국 VIP·출국 스탠다드·출국 프리미엄(보안검색 포함)·우선 체크인은 인원·도착시간·등급에 따른 상담 견적."
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -115,7 +179,7 @@ gtag('config', 'G-587E4RESP4');
           "name": "패스트트랙 요금은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "입국 패스트트랙은 1인 25,000원부터이고, 출국 패스트트랙과 VIP 등급은 인원·도착시간에 따라 상담 견적으로 안내합니다. 함께 잡는 공항 → 호텔 차량은 7인승 카니발 1·3·5군 700,000동, 7군·2군 800,000동, 9인승 리무진 900,000동(기사·유류 포함)입니다."
+            "text": "입국 패스트트랙은 1인 25,000원부터이고, 입국 VIP·출국 스탠다드·출국 프리미엄(보안검색 포함)·우선 체크인은 인원·도착시간에 따라 상담 견적으로 안내합니다. 함께 잡는 공항 → 호텔 차량은 7인승 카니발 1·3·5군 700,000동, 7군·2군 800,000동, 9인승 리무진 900,000동(기사·유류 포함)입니다."
           }
         },
         {
@@ -147,7 +211,55 @@ gtag('config', 'G-587E4RESP4');
           "name": "예약할 때 무엇을 알려 주면 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "항공편명·도착일·인원·캐리어 수·호텔명을 알려 주시면 총액을 바로 맞춰 드립니다. 출국 패스트트랙까지 함께 잡으면 귀국일 보안검색 우선 레인도 이용할 수 있습니다."
+            "text": "항공편명·도착일·인원·캐리어 수·호텔명을 알려 주시면 총액을 바로 맞춰 드립니다. 출국 패스트트랙(프리미엄·보안검색 포함)까지 함께 잡으면 귀국일 보안검색 우선 레인도 이용할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "떤선녓 공항과 탄손누트 공항은 같은 공항인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 같은 공항입니다. 호치민의 국제공항인 떤선녓(Tan Son Nhat) 공항을 한국어로 탄손누트라고도 부릅니다. 호치민 패스트트랙은 떤선녓(탄손누트) 공항 도착·출발 항공편 기준으로 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "VIP 패스트트랙은 일반과 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VIP 패스트트랙은 전담 직원의 밀착 안내와 등급별 우선 통관으로 진행하는 상위 옵션입니다. 요금은 인원·도착시간·등급에 따라 달라 상담 견적으로 안내합니다. 일반(스탠다드) 입국 패스트트랙은 1인 25,000원부터입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "출국 스탠다드와 출국 프리미엄(보안검색 포함)은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출국 스탠다드는 출국 심사 우선 레인을 이용하는 기본 옵션이고, 출국 프리미엄은 여기에 보안검색 우선 레인까지 포함하는 옵션입니다. 두 옵션 모두 인원·시간대에 따라 상담 견적으로 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "우선 체크인도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 항공사 카운터 우선 체크인과 수하물 부치기를 돕는 우선 체크인 옵션을 상담 견적으로 안내합니다. 항공사·클래스에 따라 가능 여부가 달라 항공편명을 알려 주시면 확인해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "베트남 국적 여권도 이용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 패스트트랙은 외국인 여권 소지자를 위한 서비스로, 베트남 국적 여권 소지자는 이용할 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수하물 신속 수령이나 e-Visa는 포함인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수하물 신속 수령은 포함되지 않으며, 수하물은 직접 받으시면 됩니다. e-Visa는 본인이 미리 발급받아 승인서를 예약 시 보내 주셔야 하고, e-Visa 수수료(해당 시)는 별도입니다."
           }
         }
       ]
@@ -386,7 +498,7 @@ body{padding-bottom:72px}
 </head>
 <body>
 <a class="sr" href="#main">본문으로 바로가기</a>
-<div class="topbar"><div class="wrap">떤선녓 공항 <b>패스트트랙</b> · 호텔 픽업 · 24시간<span class="dot"></span>확인 2026-12-16</div></div>
+<div class="topbar"><div class="wrap">떤선녓 공항 <b>패스트트랙</b> · 호텔 픽업 · 24시간<span class="dot"></span>확인 2026-12-29</div></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="./" aria-label="사이공 제이슨 메인으로"><span class="mark" aria-hidden="true">SJ</span><span><span class="nm">SAIGON JASON</span><span class="sub">사이공 제이슨 실장 · 호치민 / 붕따우 컨시어지</span></span></a>
 <nav aria-label="주요 메뉴"><a href="./">전체 보기 (메인)</a><a href="golf">⛳ 호치민 골프 가격표</a><a href="karaoke">🎤 호치민 가라오케 주대</a><a href="villa">🏡 호치민 풀빌라</a><a href="rentcar">🚐 호치민 렌트카</a><a href="fast-track" aria-current="page">✈️ 호치민 패스트트랙</a><a href="guide">📖 이용 가이드</a><a href="#faq">자주 묻는 질문</a></nav>
@@ -396,7 +508,7 @@ body{padding-bottom:72px}
 
 <section class="hero"><div class="wrap">
 <span class="eyebrow on-dark">Airport Fast Track · Tan Son Nhat</span>
-<h1>호치민 패스트트랙,<br><em>입국 줄</em>에서 기다리지 마세요</h1>
+<h1>호치민 패스트트랙,<br><em>떤선녓·탄손누트</em> 입국 줄에서 기다리지 마세요</h1>
 <p class="lede">떤선녓 공항 <b>입·출국 우선 통관</b>부터 호텔 앞 픽업까지 한 번에 연결합니다. 전담 직원 미팅과 피켓 마중으로 <b>대기 없이 바로 이동</b>하고, 새벽 도착도 동일하게 진행합니다.</p>
 <div class="facts">
 <div class="fact"><b>입국 · 출국</b><span>우선 심사 · 보안검색 우선 레인</span></div>
@@ -408,22 +520,38 @@ body{padding-bottom:72px}
 <a class="btn btn-ghost" href="./">전체 보기 (메인)</a></div>
 <p class="note">입국 패스트트랙은 <b>1인 25,000원부터</b>입니다. 인원·도착시간·등급(일반/VIP)에 따라 달라질 수 있습니다.</p>
 </div></section>
-<nav class="subnav" aria-label="페이지 안내"><div class="wrap"><a href="#summary">구성 한눈 요약</a><a href="#service">서비스 안내</a><a href="#how">이용 순서</a><a href="#faq">자주 묻는 질문</a></div></nav>
+<nav class="subnav" aria-label="페이지 안내"><div class="wrap"><a href="#summary">구성 한눈 요약</a><a href="#options">옵션별 비교표</a><a href="#service">서비스 안내</a><a href="#how">이용 순서</a><a href="#checklist">실전 체크리스트</a><a href="#pickup">공항 픽업 연계</a><a href="#faq">자주 묻는 질문</a></div></nav>
 <section class="sec" id="summary"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">At a Glance</span><h2>패스트트랙 + 픽업 구성 한눈 요약</h2>
+<div class="sec-head"><span class="eyebrow">At a Glance</span><h2>호치민 패스트트랙 + 픽업 구성 한눈 요약</h2>
 <p>입국 패스트트랙은 1인 25,000원부터, 공항 → 호텔 차량은 아래 정찰 요금입니다.</p></div>
 <div class="table-wrap"><table class="big"><caption>차량 요금은 기사 · 유류 포함 기준</caption>
 <thead><tr><th>구성</th><th>내용</th><th>요금 (동)</th></tr></thead><tbody>
 <tr><td class="nm">입국 패스트트랙</td><td>일반 / VIP · 인원·도착시간·등급별</td><td class="n">25,000원부터<span class="sub">1인 기준</span></td></tr>
-<tr><td class="nm">출국 패스트트랙</td><td>보안검색 우선 레인</td><td class="n">상담 견적</td></tr>
+<tr><td class="nm">출국 패스트트랙</td><td>스탠다드(심사 우선) / 프리미엄(보안검색 포함)</td><td class="n">상담 견적</td></tr>
 <tr><td class="nm">공항 → 호텔 7인승 카니발</td><td>1군·3군·5군 · 피켓 마중 포함</td><td class="n">700,000 동<span class="sub">약 3.6만 원</span></td></tr>
 <tr><td class="nm">공항 → 호텔 7인승 카니발</td><td>7군·2군</td><td class="n">800,000 동<span class="sub">약 4.2만 원</span></td></tr>
 <tr><td class="nm">공항 → 호텔 9인승 리무진</td><td>캐리어 4개 이상 추천</td><td class="n">900,000 동<span class="sub">약 4.7만 원</span></td></tr>
 </tbody></table></div>
 <p class="small" style="margin-top:12px">· 비자·e-Visa 수수료(해당 시), 톨게이트·주차비는 별도입니다. · 한화(원화) 결제가 가능합니다.</p>
 </div></section>
-<section class="sec alt" id="service"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">Service</span><h2>공항 패스트트랙 + 호텔 픽업 원스톱</h2>
+<section class="sec alt" id="options"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Options · Compare</span><h2>호치민 입국·출국·VIP 패스트트랙 옵션 비교표</h2>
+<p>입국 일반(스탠다드)은 <b>1인 25,000원부터</b>로 확정되어 있고, VIP·출국·우선 체크인 옵션은 인원과 시간대에 따라 달라 <b>상담 견적</b>으로 안내합니다. 공항 픽업 차량은 아래 정찰가 그대로입니다.</p></div>
+<div class="table-wrap"><table class="big"><caption>2026-12-29 확인 기준 · 입국 일반 1인 25,000원부터 외 옵션은 상담 견적 · 차량은 기사·유류 포함</caption>
+<thead><tr><th>옵션</th><th>내용</th><th>요금</th><th>이런 분께</th></tr></thead><tbody>
+<tr><td class="nm">입국 일반 (스탠다드)<small>호치민 입국 패스트트랙</small></td><td>도착장 전담 직원 미팅 · 우선 심사 레인 안내</td><td class="n">1인 25,000원부터<span class="sub">인원·도착시간·등급별</span></td><td>입국 심사 줄을 줄이고 싶은 분</td></tr>
+<tr><td class="nm">입국 VIP<small>VIP 패스트트랙</small></td><td>전담 직원 밀착 안내 · 등급별 우선 통관</td><td class="n">상담 견적<span class="sub">인원·도착시간·등급별</span></td><td>어르신·아이 동반, 미팅 일정</td></tr>
+<tr><td class="nm">출국 스탠다드<small>출국 패스트트랙</small></td><td>출국 심사 우선 레인</td><td class="n">상담 견적</td><td>귀국일 공항 대기 대비</td></tr>
+<tr><td class="nm">출국 프리미엄<small>출국 패스트트랙 · 보안검색 포함</small></td><td>보안검색 우선 레인 + 출국 심사 우선 레인</td><td class="n">상담 견적</td><td>성수기·주말 출국</td></tr>
+<tr><td class="nm">우선 체크인</td><td>항공사 카운터 우선 체크인 · 수하물 부치기 동행</td><td class="n">상담 견적<span class="sub">항공사·클래스 확인</span></td><td>단체·짐이 많은 분</td></tr>
+<tr><td class="nm">공항 → 호텔 7인승 카니발<small>픽업 연계 차량</small></td><td>1군·3군·5군 · 기사·유류·피켓 마중 포함</td><td class="n">700,000 동</td><td>2~4인</td></tr>
+<tr><td class="nm">공항 → 호텔 7인승 카니발</td><td>7군·2군 · 기사·유류 포함</td><td class="n">800,000 동</td><td>2군 타오디엔·7군 푸미흥 숙소</td></tr>
+<tr><td class="nm">공항 → 호텔 9인승 리무진</td><td>기사·유류·피켓 마중 포함</td><td class="n">900,000 동</td><td>캐리어 4개 이상·단체</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:12px">· 입국 VIP·출국 스탠다드·출국 프리미엄(보안검색 포함)·우선 체크인은 항공사·시간대·인원에 따라 달라 예약 시점에 총액을 정리해 드립니다. · 비자·e-Visa 수수료(해당 시), 톨게이트·주차비는 별도입니다.</p>
+</div></section>
+<section class="sec" id="service"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Service</span><h2>떤선녓(탄손누트) 공항 패스트트랙 + 호텔 픽업 원스톱</h2>
 <p>입국 심사 줄이 1~2시간 넘게 밀리는 피크 시간대나 어르신·아이 동반 일정에 특히 편합니다.</p></div>
 <div class="courses"><article class="course" id="p4">
 <div class="media"><img src="img/p4.jpg" alt="공항 패스트트랙 + 호텔 픽업 원스톱 (Airport Fast Track + Hotel Pickup)" loading="lazy" decoding="async"><div class="flags"><span class="chip gold">입국·출국</span><span class="chip">한화 결제 가능</span><span class="chip">24시간</span></div></div>
@@ -432,23 +560,48 @@ body{padding-bottom:72px}
 <div class="meta"><span>떤선녓 국제공항 · 1군·7군·시내</span><span>떤선녓 공항 ↔ 호치민 시내</span><span>24시간 (새벽 도착 동일)</span></div>
 <p class="desc">떤선녓 공항 입·출국 우선 통관부터 호텔 앞 픽업까지 한 번에. 피켓 마중으로 대기 없이 바로 이동합니다.</p>
 <div class="pfrom"><span class="lb">인원·등급·구간별</span><b>상담 견적</b><span class="kr">인원·등급·구간별</span></div>
-<table class="price"><thead><tr><th>요금 항목</th><th class="n">금액 (동)</th></tr></thead><tbody><tr><td>입국 패스트트랙 (일반 / VIP)</td><td class="n">25,000원부터<span class=yn>1인 기준 · 인원·도착시간·등급별</span></td></tr><tr><td>출국 패스트트랙</td><td class="n">상담 견적<span class=yn>보안검색 우선 레인</span></td></tr><tr><td>공항 → 호텔 7인승 카니발 (1·3·5군)</td><td class="n">700,000 동<span class=yn>기사·유류·피켓 마중 포함</span></td></tr><tr><td>공항 → 호텔 7인승 카니발 (7군·2군)</td><td class="n">800,000 동<span class=yn>기사·유류 포함</span></td></tr><tr><td>공항 → 호텔 9인승 리무진</td><td class="n">900,000 동<span class=yn>캐리어 4개 이상 추천</span></td></tr></tbody></table>
+<table class="price"><thead><tr><th>요금 항목</th><th class="n">금액 (동)</th></tr></thead><tbody><tr><td>입국 패스트트랙 (일반 / VIP)</td><td class="n">25,000원부터<span class=yn>1인 기준 · 인원·도착시간·등급별</span></td></tr><tr><td>출국 패스트트랙 (스탠다드 / 프리미엄)</td><td class="n">상담 견적<span class=yn>프리미엄은 보안검색 포함</span></td></tr><tr><td>공항 → 호텔 7인승 카니발 (1·3·5군)</td><td class="n">700,000 동<span class=yn>기사·유류·피켓 마중 포함</span></td></tr><tr><td>공항 → 호텔 7인승 카니발 (7군·2군)</td><td class="n">800,000 동<span class=yn>기사·유류 포함</span></td></tr><tr><td>공항 → 호텔 9인승 리무진</td><td class="n">900,000 동<span class=yn>캐리어 4개 이상 추천</span></td></tr></tbody></table>
 <div class="two-col"><div><h4 class="k">포함</h4><ul class="inc"><li>공항 전담 직원 미팅 · 우선 심사 안내</li><li>도착장 피켓 마중 · 전용 차량</li><li>호텔 프런트 앞 하차 · 새벽 도착 동일</li><li>한화(원화) 결제 가능</li></ul></div><div><h4 class="k">불포함</h4><ul class="exc"><li>비자 · e-Visa 수수료 (해당 시)</li><li>톨게이트 · 주차비 (구간별)</li></ul></div></div>
 <div><h4 class="k">이용 팁</h4><ul class="tips"><li>동화 환전 전이라도 원화(한화) 결제가 가능합니다.</li><li>입국 심사 줄이 1~2시간 넘게 밀리는 피크 시간대나 어르신·아이 동반 일정에 특히 편합니다.</li><li>항공편명·도착일·인원·캐리어 수·호텔명을 알려주시면 총액을 바로 맞춰 드립니다.</li></ul></div>
 <a class="btn btn-line sm" href="./#contact">항공편 알려 주고 견적 받기</a>
 </div></article></div>
 </div></section>
 <section class="sec" id="how"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">How It Works</span><h2>이용 순서</h2></div>
+<div class="sec-head"><span class="eyebrow">How It Works</span><h2>호치민 입국 패스트트랙 이용 순서</h2></div>
 <div class="steps">
 <div class="step"><span class="n">01</span><div><h3>항공편 정보 전달</h3><p><b>항공편명·도착일·인원·캐리어 수·호텔명</b>을 카톡으로 알려 주세요. 총액을 바로 맞춰 드립니다.</p></div></div>
 <div class="step"><span class="n">02</span><div><h3>공항 직원 미팅 · 우선 심사</h3><p>도착 후 전담 직원이 미팅해 <b>우선 심사</b>를 안내합니다. 새벽 도착도 동일합니다.</p></div></div>
 <div class="step"><span class="n">03</span><div><h3>피켓 마중 · 전용 차량</h3><p>도착장에서 피켓 마중 후 전용 차량으로 이동해 <b>호텔 프런트 앞</b>에서 내립니다.</p></div></div>
 <div class="step"><span class="n">04</span><div><h3>출국 패스트트랙 (선택)</h3><p>귀국일에는 <b>보안검색 우선 레인</b>으로 출국 수속 시간을 줄일 수 있습니다.</p></div></div>
 </div></div></section>
+<section class="sec alt" id="checklist"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Checklist</span><h2>호치민 패스트트랙 예약 전 실전 체크리스트</h2>
+<p>공항에서 헤매지 않도록 예약 전에 확인하시면 좋은 것들만 모았습니다.</p></div>
+<div class="infogrid">
+<div class="info"><span class="num">01</span><h3>여권 영문명 · 항공편명</h3><p>여권에 적힌 <b>영문 성함</b>과 <b>항공편명</b>(예: VN409)·도착일·인원·캐리어 수를 카톡으로 보내 주세요.</p></div>
+<div class="info"><span class="num">02</span><h3>e-Visa 사전 전달</h3><p>e-Visa 승인서(PDF·캡처)를 <b>미리 보내 주시면</b> 도착 전에 직원이 확인합니다. e-Visa 수수료(해당 시)는 별도입니다.</p></div>
+<div class="info"><span class="num">03</span><h3>수하물 신속 수령 미포함</h3><p>패스트트랙은 <b>심사·통관 우선 레인</b> 서비스이고, 수하물은 직접 받으시면 됩니다. 수하물 신속 수령은 포함되지 않습니다.</p></div>
+<div class="info"><span class="num">04</span><h3>항공편 연착 시 대기</h3><p>항공기가 지연되면 <b>연착된 도착 시간에 맞춰</b> 직원·기사가 대기합니다. 지연 정보를 알려 주시면 대기 조건을 확인해 드립니다.</p></div>
+<div class="info"><span class="num">05</span><h3>베트남 국적 여권 제외</h3><p>패스트트랙은 <b>외국인 여권</b> 소지자를 위한 서비스입니다. 베트남 국적 여권 소지자는 이용할 수 없습니다.</p></div>
+<div class="info"><span class="num">06</span><h3>새벽 도착 동일</h3><p><b>24시간 운영</b>이라 새벽 도착·새벽 출발 항공편도 동일하게 진행합니다.</p></div>
+</div>
+</div></section>
+<section class="sec" id="pickup"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Airport Pickup</span><h2>호치민 공항 픽업 연계 — 패스트트랙 + 전용 차량</h2>
+<p>입국장에서 피켓 마중으로 만나 <b>호텔 프런트 앞</b>까지 바로 이동합니다. 공항 ↔ 호텔 7인승 카니발은 1·3·5군 <b>700,000동</b>, 7군·2군 <b>800,000동</b>, 9인승 리무진 <b>900,000동</b>(기사·유류·피켓 마중 포함)입니다.</p></div>
+<div class="infogrid">
+<div class="info"><span class="num">01</span><h3>도착장 피켓 마중</h3><p>수하물을 받고 나오면 <b>기사가 피켓을 들고 대기</b>합니다. 패스트트랙 직원과 차량 대기를 함께 맞춰 둡니다.</p></div>
+<div class="info"><span class="num">02</span><h3>짐이 많으면 9인승</h3><p>캐리어 4개 이상이면 9인승 리무진을 권합니다. 차종별 적재 기준은 렌트카 페이지에 정리했습니다.</p></div>
+<div class="info"><span class="num">03</span><h3>새벽 도착 동일 · 할증 없음</h3><p>새벽 도착·새벽 출발도 <b>할증 없이</b> 배차합니다.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+<a class="btn btn-gold" href="rentcar">🚐 호치민 공항 픽업 · 렌트카 요금표 보기</a>
+<a class="btn btn-line" href="./#contact">패스트트랙 + 픽업 함께 견적 받기</a>
+</div>
+</div></section>
 <section class="sec" id="faq"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">FAQ</span><h2>호치민 패스트트랙 자주 묻는 질문</h2></div>
-<details class="acc" open><summary>호치민 패스트트랙은 어떤 서비스인가요?</summary><div class="a">떤선녓 공항 <b>입국·출국 우선 통관</b>부터 호텔 앞 픽업까지 한 번에 연결하는 서비스입니다. 공항 전담 직원이 미팅해 우선 심사를 안내하고, 도착장 피켓 마중 후 전용 차량으로 호텔 프런트 앞까지 이동합니다.</div></details><details class="acc"><summary>패스트트랙 요금은 얼마인가요?</summary><div class="a">입국 패스트트랙은 <b>1인 25,000원부터</b>이고, 인원·도착시간·등급(일반/VIP)에 따라 달라질 수 있습니다. 출국 패스트트랙은 보안검색 우선 레인으로 상담 견적입니다. 함께 잡는 공항 → 호텔 차량은 <b>7인승 카니발 1·3·5군 700,000동, 7군·2군 800,000동, 9인승 리무진 900,000동</b>(기사·유류 포함)입니다.</div></details><details class="acc"><summary>새벽 도착 항공편도 되나요?</summary><div class="a">네, <b>24시간 운영</b>이라 새벽 도착도 동일하게 진행합니다. 항공편명과 도착일을 알려 주시면 직원 미팅과 차량 대기를 맞춰 둡니다.</div></details><details class="acc"><summary>결제는 어떻게 하나요?</summary><div class="a">동화 환전 전이라도 <b>한화(원화) 결제</b>가 가능합니다. 베트남 동(VND) 결제도 되며, 비자·e-Visa 수수료(해당 시)와 톨게이트·주차비는 별도입니다.</div></details><details class="acc"><summary>어떤 분께 특히 편한가요?</summary><div class="a">입국 심사 줄이 <b>1~2시간 넘게 밀리는 피크 시간대</b> 도착이거나, 어르신·아이 동반 일정, 도착 직후 골프·미팅 일정이 있는 분께 특히 편합니다.</div></details><details class="acc"><summary>예약할 때 무엇을 알려 주면 되나요?</summary><div class="a"><b>항공편명·도착일·인원·캐리어 수·호텔명</b>을 알려 주시면 총액을 바로 맞춰 드립니다. 출국 패스트트랙까지 함께 잡으면 귀국일 보안검색 우선 레인도 이용할 수 있습니다.</div></details>
+<details class="acc" open><summary>호치민 패스트트랙은 어떤 서비스인가요?</summary><div class="a">떤선녓 공항 <b>입국·출국 우선 통관</b>부터 호텔 앞 픽업까지 한 번에 연결하는 서비스입니다. 공항 전담 직원이 미팅해 우선 심사를 안내하고, 도착장 피켓 마중 후 전용 차량으로 호텔 프런트 앞까지 이동합니다.</div></details><details class="acc"><summary>패스트트랙 요금은 얼마인가요?</summary><div class="a">입국 패스트트랙은 <b>1인 25,000원부터</b>이고, 인원·도착시간·등급(일반/VIP)에 따라 달라질 수 있습니다. 출국 패스트트랙은 스탠다드(출국 심사 우선 레인)와 프리미엄(보안검색 포함)으로 나뉘고 상담 견적입니다. 함께 잡는 공항 → 호텔 차량은 <b>7인승 카니발 1·3·5군 700,000동, 7군·2군 800,000동, 9인승 리무진 900,000동</b>(기사·유류 포함)입니다.</div></details><details class="acc"><summary>새벽 도착 항공편도 되나요?</summary><div class="a">네, <b>24시간 운영</b>이라 새벽 도착도 동일하게 진행합니다. 항공편명과 도착일을 알려 주시면 직원 미팅과 차량 대기를 맞춰 둡니다.</div></details><details class="acc"><summary>결제는 어떻게 하나요?</summary><div class="a">동화 환전 전이라도 <b>한화(원화) 결제</b>가 가능합니다. 베트남 동(VND) 결제도 되며, 비자·e-Visa 수수료(해당 시)와 톨게이트·주차비는 별도입니다.</div></details><details class="acc"><summary>어떤 분께 특히 편한가요?</summary><div class="a">입국 심사 줄이 <b>1~2시간 넘게 밀리는 피크 시간대</b> 도착이거나, 어르신·아이 동반 일정, 도착 직후 골프·미팅 일정이 있는 분께 특히 편합니다.</div></details><details class="acc"><summary>예약할 때 무엇을 알려 주면 되나요?</summary><div class="a"><b>항공편명·도착일·인원·캐리어 수·호텔명</b>을 알려 주시면 총액을 바로 맞춰 드립니다. 출국 패스트트랙(프리미엄·보안검색 포함)까지 함께 잡으면 귀국일 보안검색 우선 레인도 이용할 수 있습니다.</div></details><details class="acc"><summary>떤선녓 공항과 탄손누트 공항은 같은 공항인가요?</summary><div class="a">네, 같은 공항입니다. 호치민의 국제공항인 떤선녓(Tan Son Nhat) 공항을 한국어로 탄손누트라고도 부릅니다. 호치민 패스트트랙은 떤선녓(탄손누트) 공항 도착·출발 항공편 기준으로 진행합니다.</div></details><details class="acc"><summary>VIP 패스트트랙은 일반과 무엇이 다른가요?</summary><div class="a">VIP 패스트트랙은 전담 직원의 밀착 안내와 등급별 우선 통관으로 진행하는 상위 옵션입니다. 요금은 인원·도착시간·등급에 따라 달라 상담 견적으로 안내합니다. 일반(스탠다드) 입국 패스트트랙은 1인 25,000원부터입니다.</div></details><details class="acc"><summary>출국 스탠다드와 출국 프리미엄(보안검색 포함)은 어떻게 다른가요?</summary><div class="a">출국 스탠다드는 출국 심사 우선 레인을 이용하는 기본 옵션이고, 출국 프리미엄은 여기에 보안검색 우선 레인까지 포함하는 옵션입니다. 두 옵션 모두 인원·시간대에 따라 상담 견적으로 안내합니다.</div></details><details class="acc"><summary>우선 체크인도 되나요?</summary><div class="a">네. 항공사 카운터 우선 체크인과 수하물 부치기를 돕는 우선 체크인 옵션을 상담 견적으로 안내합니다. 항공사·클래스에 따라 가능 여부가 달라 항공편명을 알려 주시면 확인해 드립니다.</div></details><details class="acc"><summary>베트남 국적 여권도 이용할 수 있나요?</summary><div class="a">아니요. 패스트트랙은 외국인 여권 소지자를 위한 서비스로, 베트남 국적 여권 소지자는 이용할 수 없습니다.</div></details><details class="acc"><summary>수하물 신속 수령이나 e-Visa는 포함인가요?</summary><div class="a">수하물 신속 수령은 포함되지 않으며, 수하물은 직접 받으시면 됩니다. e-Visa는 본인이 미리 발급받아 승인서를 예약 시 보내 주셔야 하고, e-Visa 수수료(해당 시)는 별도입니다.</div></details>
 <p class="small" style="margin-top:16px">카톡 <b style="color:var(--ink)">daepae01</b> · 텔레그램 <b style="color:var(--ink)">@jason_hcm</b> 으로 항공편명과 도착일만 알려 주시면 총액을 정리해 드립니다.</p>
 </div></section>
 <section class="sec alt"><div class="wrap">
